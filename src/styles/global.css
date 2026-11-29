@@ -150,7 +150,7 @@ p { margin: 0 0 1em; }
 /* About */
 .about { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 88px; align-items: center; }
 .about__img { margin: 0; }
-.about__img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: var(--r); }
+.about__img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 75% 40%; border-radius: var(--r); }
 .about__copy h2 { margin-bottom: 28px; }
 .about__copy p { color: var(--muted); max-width: 56ch; }
 .about__reg { font-size: 13px; letter-spacing: 0.08em; color: var(--gold) !important; margin-top: 24px; }
@@ -296,3 +296,13 @@ p { margin: 0 0 1em; }
 .precios__list span em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 13px; }
 @media (max-width: 960px) { .precios { grid-template-columns: 1fr; gap: 40px; } .precios .sec-head { position: static; } }
 @media (max-width: 560px) { .precios__list li { padding: 16px 18px; } .precios__list strong { font-size: 19px; } }
+
+/* Cidades e beleza */
+.zonas { display: block; }
+.zonas__label { margin-bottom: 20px; }
+.ciudades { display: grid; grid-template-columns: 2fr 1.2fr 0.8fr; gap: 28px; margin-bottom: 20px; }
+.ciudad h3 { font-size: 24px; margin-bottom: 12px; }
+.ciudad ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.zonas .zonas__nota { margin: 0 0 12px; }
+.precios__list--alt { background: var(--blush); }
+@media (max-width: 960px) { .ciudades { grid-template-columns: 1fr; } }

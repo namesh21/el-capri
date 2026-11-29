@@ -23,6 +23,11 @@ Briefing respondido em 27/11/2026 e aplicado. Pendências:
 - [ ] Botox "efeito imediato" (resposta dela): o site mantém o prazo realista de dias
 - [ ] "Spa April": é submarca? Onde entra?
 - [ ] Endereço Cra 46 #30-25 (Buenos Aires): ela diz que não tem consultório. Não foi publicado
-- [ ] Fotos sem tema natalino, logo e antes/depois (com autorização escrita) e depoimentos: ela vai mandar pelo WhatsApp
+- [ ] Marca: Spa April (lilás/dourado) ou Bienestar desde Adentro? (perguntar à cliente)
+- [ ] Bairros de Cali e Bogotá; segundo WhatsApp (323 385 6654) é de qual cidade?
+- [ ] Foto do acesso venoso (Sobre mí): autorização por escrito da paciente
+- [ ] Antes/depois enviados são de terceiros (Plasma Bogotá / Daniela de la Hoz, @nurse_sage): NÃO usar; só fotos próprias com autorização
+- [ ] Retatrutide, GHK-Cu e NAD+ injetável: alertas INVIMA 180, 181 e 184 de 2026. Não publicar
+- [ ] Logo em boa resolução e depoimentos
 - [ ] Domínio definitivo (ela quer ajuda para escolher)
 - [ ] Remover `<meta name="robots" content="noindex">` em `src/components/Landing.astro`

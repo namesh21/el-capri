@@ -17,7 +17,26 @@ export const site = {
 export const igLink = `https://instagram.com/${site.instagram}`;
 export const waLink = (msg: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
 
-export const zonas = ['El Poblado', 'Provenza', 'Laureles', 'Envigado', 'Sabaneta', 'Belén', 'Estadio', 'Itagüí', 'Bello', 'Llanogrande', 'Rionegro'];
+// Ela vai até o cliente: atende Medellín, Cali (sul do Valle) e Bogotá
+export const ciudades = [
+  { ciudad: 'Medellín', zonas: ['El Poblado', 'Provenza', 'Laureles', 'Envigado', 'Sabaneta', 'Belén', 'Estadio', 'Itagüí', 'Bello', 'Llanogrande', 'Rionegro'] },
+  // TODO: confirmar bairros de Cali e Bogotá
+  { ciudad: 'Cali', zonas: ['Valle del Lili', 'Ciudad Jardín', 'Pance', 'Jamundí', 'Sur del Valle'] },
+  { ciudad: 'Bogotá', zonas: ['Con cita previa'] },
+];
+export const zonas = ciudades.flatMap((c) => c.zonas.filter((z) => !z.startsWith('Con ')));
+
+// Serviços de beleza feitos pela equipe dela (não por ela)
+type Belleza = { es: string; en: string; precio?: string };
+export const belleza: Belleza[] = [
+  { es: 'Colorimetría · consulta personalizada', en: 'Color consultation' },
+  { es: 'Tinte + cepillado', en: 'Hair color + blow-dry', precio: '50.000' },
+  { es: 'Corte', en: 'Haircut', precio: '12.000' },
+  { es: 'Cepillado', en: 'Blow-dry', precio: '15.000' },
+  { es: 'Manicure semipermanente', en: 'Gel manicure', precio: '28.000' },
+  { es: 'Uñas press on', en: 'Press-on nails', precio: '60.000' },
+  { es: 'Pedicure', en: 'Pedicure', precio: '14.000' },
+];
 
 export const suerosColor = ['#E8A93B', '#E0762F', '#8A5BB8', '#6FA85A', '#4E8FCB', '#C9584F'];
 
@@ -38,15 +57,15 @@ const es = {
   htmlLang: 'es-CO',
   ogLocale: 'es_CO',
   path: '/',
-  title: `Botox y estética a domicilio en Medellín | ${site.marca}`,
+  title: `Botox y estética a domicilio en Medellín, Cali y Bogotá | ${site.marca}`,
   description:
-    'Botox, ácido hialurónico, plasma, sueroterapia y masajes a domicilio en Medellín. Todos los días de 8 a. m. a 9 p. m., en tu casa, oficina u hotel. Agenda por WhatsApp.',
+    'Botox, ácido hialurónico, plasma, sueroterapia y masajes a domicilio en Medellín, Cali y Bogotá. Todos los días de 8 a. m. a 9 p. m., en tu casa, oficina u hotel. Agenda por WhatsApp.',
   nav: { domicilio: 'A domicilio', tratamientos: 'Tratamientos', precios: 'Precios', sobre: 'Sobre mí', faq: 'Preguntas', cta: 'Agendar' },
   waDefault: 'Hola Elizabeth, quiero agendar una cita a domicilio',
   titulo: 'Enfermera profesional · Esteticista',
   registro: `Enfermera profesional · RETHUS ${site.rethus}`,
   hero: {
-    eyebrow: 'Estética a domicilio · Medellín',
+    eyebrow: 'Estética a domicilio · Medellín · Cali · Bogotá',
     h1: 'Botox y estética facial',
     h1em: 'sin salir de tu casa',
     lead: 'Llevo los tratamientos a tu casa, oficina u hotel, todos los días de 8 a. m. a 9 p. m. Te explico cada paso antes de empezar, sin trancón ni salas de espera.',
@@ -58,8 +77,8 @@ const es = {
     eyebrow: 'A domicilio',
     h2: 'Tu agenda manda.',
     h2em: 'Nosotros nos movemos.',
-    zonasLabel: 'Zonas que atendemos',
-    zonasNota: 'El valor del desplazamiento depende de la zona.',
+    zonasLabel: 'Dónde atendemos',
+    zonasNota: 'La disponibilidad y el valor del desplazamiento dependen de la ciudad y la zona.',
     zonasLink: '¿No ves tu zona? Pregúntanos →',
     zonasMsg: 'Hola, ¿atienden en mi zona? Estoy en ',
     ventajas: [
@@ -144,12 +163,21 @@ const es = {
     h2em: 'para el cuerpo',
     items: [
       { t: 'Limpieza facial profunda', d: 'Limpieza, extracción e hidratación de la piel.', tiempo: '1 h 20 min' },
-      { t: 'Masaje relajante terapéutico', d: 'Para soltar tensión y descansar de verdad, sin salir de casa.', tiempo: '1 h 20 min' },
+      { t: 'Masaje relajante terapéutico', d: 'Con aromaterapia, chocolaterapia, piedras volcánicas o bambú, para soltar tensión sin salir de casa.', tiempo: '1 h 20 min' },
       { t: 'Masaje post-quirúrgico', d: 'Acompañamiento en la recuperación después de una cirugía estética.', tiempo: '1 h' },
-      { t: 'Reducción de medidas', d: 'Paquetes manuales, sin aparatología, adaptados a cada persona.', tiempo: '1 h o más' },
+      { t: 'Masajes reductores', d: 'Maderoterapia, gimnasia pasiva, vacumterapia y gel reductor, en paquetes adaptados a cada persona.', tiempo: '1 h o más' },
     ],
     msg: 'Hola, quiero información sobre los masajes y tratamientos corporales',
     cta: 'Consultar',
+  },
+  belleza: {
+    eyebrow: 'Belleza con nuestro equipo',
+    h2: 'Cabello y uñas',
+    h2em: 'también a domicilio',
+    lead: 'Servicios realizados por profesionales de belleza de nuestro equipo. Puedes combinarlos con tu tratamiento en la misma visita.',
+    consultar: 'Consultar',
+    msg: 'Hola, quiero información sobre los servicios de belleza (cabello y uñas)',
+    cta: 'Agendar belleza',
   },
   precios: {
     eyebrow: 'Precios',
@@ -168,7 +196,7 @@ const es = {
       `Soy ${site.profesional}, enfermera profesional, esteticista y cosmetóloga, con máster en medicina estética, nutrición y antienvejecimiento y formación en armonización facial con toxina botulínica y ácido hialurónico.`,
       'Mi pasión por la estética nació del deseo de ayudar a las personas a sentirse más seguras, bonitas y felices consigo mismas. Elegí trabajar a domicilio para ofrecer comodidad, tranquilidad y confianza: una experiencia exclusiva, con dedicación y atención individualizada, sin necesidad de salir de casa.',
     ],
-    alt: `${site.profesional}, enfermera y esteticista a domicilio en Medellín`,
+    alt: `${site.profesional}, enfermera y esteticista a domicilio en Medellín, Cali y Bogotá`,
   },
   proceso: {
     eyebrow: 'Cómo funciona',
@@ -188,7 +216,8 @@ const es = {
     items: [
       { q: '¿Quién realiza los tratamientos?', a: `${site.profesional}, enfermera profesional (RETHUS ${site.rethus}), esteticista y cosmetóloga, con máster en medicina estética y formación en armonización facial.` },
       { q: '¿Es seguro hacerlo en casa?', a: 'Sí: antes de empezar hacemos una valoración, usamos material estéril de un solo uso y el producto sellado se abre frente a ti.' },
-      { q: '¿Con cuánta anticipación debo agendar?', a: 'Con mínimo 2 horas. Atendemos todos los días, incluso domingos y festivos, de 8 a. m. a 9 p. m.' },
+      { q: '¿En qué ciudades atienden?', a: 'En Medellín y su área metropolitana, en Cali (Valle del Lili, Ciudad Jardín, Pance, Jamundí y el sur del Valle) y en Bogotá. Escríbenos tu barrio y te confirmamos disponibilidad.' },
+      { q: '¿Con cuánta anticipación debo agendar?', a: 'Con mínimo 2 horas, según la disponibilidad en tu ciudad. Atendemos todos los días, incluso domingos y festivos, de 8 a. m. a 9 p. m.' },
       { q: '¿Cuánto dura el efecto del Botox?', a: 'En la mayoría de las personas dura entre 3 y 6 meses. Depende del metabolismo, la zona tratada y la frecuencia de las aplicaciones.' },
       { q: '¿Voy a quedar con cara "congelada"?', a: 'No es el objetivo. La dosis se ajusta para suavizar las líneas sin quitar la expresión. Buscamos que te veas descansada, no diferente.' },
       { q: '¿Qué necesito tener listo?', a: 'Un espacio tranquilo, con buena luz y una silla o sofá cómodo. Nosotros llevamos todo lo demás.' },
@@ -198,8 +227,8 @@ const es = {
       { q: '¿El control está incluido?', a: 'Sí. El control posterior está incluido en el precio del tratamiento.' },
     ],
   },
-  cta: { h2: 'Agenda hoy,', h2em: 'te atendemos hoy', p: 'Con 2 horas de anticipación vamos a tu casa, oficina u hotel en Medellín.' },
-  footer: { legal: 'Los procedimientos requieren valoración previa. Los resultados varían de una persona a otra.', zona: 'Medellín y área metropolitana · Todos los días de 8 a. m. a 9 p. m.' },
+  cta: { h2: 'Agenda hoy,', h2em: 'te atendemos hoy', p: 'Vamos a tu casa, oficina u hotel en Medellín, Cali y Bogotá. Escríbenos y confirmamos disponibilidad.' },
+  footer: { legal: 'Los procedimientos requieren valoración previa. Los resultados varían de una persona a otra.', zona: 'Medellín · Cali · Bogotá · Todos los días de 8 a. m. a 9 p. m.' },
   waAria: 'Escríbenos por WhatsApp',
 };
 
@@ -207,15 +236,15 @@ const en: typeof es = {
   htmlLang: 'en',
   ogLocale: 'en_US',
   path: '/en/',
-  title: `Botox & IV Therapy in Medellín — We Come to You | ${site.marca}`,
+  title: `Botox & IV Therapy in Medellín, Cali & Bogotá — We Come to You | ${site.marca}`,
   description:
-    'Botox, fillers, PRP, IV drips (including hangover recovery) and massages at your hotel, Airbnb or home in Medellín. Every day, 8 am–9 pm. Book on WhatsApp.',
+    'Botox, fillers, PRP, IV drips (including hangover recovery) and massages at your hotel, Airbnb or home in Medellín, Cali and Bogotá. Every day, 8 am–9 pm. Book on WhatsApp.',
   nav: { domicilio: 'We come to you', tratamientos: 'Treatments', precios: 'Prices', sobre: 'About', faq: 'FAQ', cta: 'Book' },
   waDefault: "Hi Elizabeth, I'd like to book a visit",
   titulo: 'Licensed nurse · Aesthetician',
   registro: `Licensed nurse · RETHUS ${site.rethus}`,
   hero: {
-    eyebrow: 'Mobile aesthetics · Medellín',
+    eyebrow: 'Mobile aesthetics · Medellín · Cali · Bogotá',
     h1: 'Botox and facial aesthetics',
     h1em: 'at your hotel or home',
     lead: 'A licensed nurse and aesthetician comes to your hotel, Airbnb or office, every day from 8 am to 9 pm. Every step explained before we start — no clinic, no waiting room.',
@@ -227,12 +256,12 @@ const en: typeof es = {
     eyebrow: 'We come to you',
     h2: 'Your schedule rules.',
     h2em: 'We do the moving.',
-    zonasLabel: 'Areas we cover',
-    zonasNota: 'Travel fee depends on the area.',
+    zonasLabel: 'Where we go',
+    zonasNota: 'Availability and travel fee depend on the city and area.',
     zonasLink: "Don't see your area? Ask us →",
     zonasMsg: "Hi, do you cover my area? I'm staying in ",
     ventajas: [
-      { t: 'No traffic, no waiting room', d: 'Treatment comes to you, so you keep your day for Medellín.' },
+      { t: 'No traffic, no waiting room', d: 'Treatment comes to you, so you keep your day for exploring.' },
       { t: 'Every day', d: '8 am to 9 pm, Sundays and holidays included. Book at least 2 hours ahead.' },
       { t: 'Complete privacy', d: 'In your own room or space, away from anyone else.' },
       { t: 'Groups welcome', d: 'Traveling with friends? We treat the whole group in one visit.' },
@@ -312,12 +341,21 @@ const en: typeof es = {
     h2em: 'for the body, too',
     items: [
       { t: 'Deep-cleansing facial', d: 'Cleansing, extraction and hydration for your skin.', tiempo: '1 h 20 min' },
-      { t: 'Therapeutic relaxing massage', d: 'Release tension and truly rest, without leaving your room.', tiempo: '1 h 20 min' },
+      { t: 'Therapeutic relaxing massage', d: 'With aromatherapy, chocolate therapy, hot volcanic stones or bamboo — truly rest without leaving your room.', tiempo: '1 h 20 min' },
       { t: 'Post-surgery massage', d: 'Support for your recovery after cosmetic surgery.', tiempo: '1 h' },
-      { t: 'Body contouring', d: 'Manual packages, no machines, tailored to each person.', tiempo: '1 h+' },
+      { t: 'Body-contouring massage', d: 'Wood therapy, passive gym, vacuum therapy and contouring gel, in packages tailored to you.', tiempo: '1 h+' },
     ],
     msg: "Hi, I'd like information about massages and body treatments",
     cta: 'Ask us',
+  },
+  belleza: {
+    eyebrow: 'Beauty by our team',
+    h2: 'Hair and nails,',
+    h2em: 'at home too',
+    lead: 'Services by beauty professionals from our team. Combine them with your treatment in the same visit.',
+    consultar: 'Ask us',
+    msg: "Hi, I'd like information about hair and nail services",
+    cta: 'Book beauty',
   },
   precios: {
     eyebrow: 'Prices',
@@ -336,7 +374,7 @@ const en: typeof es = {
       `I'm ${site.profesional}, a licensed nurse, aesthetician and cosmetologist, with a master's in aesthetic medicine, nutrition and anti-aging, and training in facial harmonization with botulinum toxin and hyaluronic acid.`,
       'My passion for aesthetics comes from wanting people to feel more confident, beautiful and happy with themselves. I chose to work as a mobile practice to offer comfort, calm and trust: an exclusive, one-on-one experience, without leaving your room.',
     ],
-    alt: `${site.profesional}, mobile nurse and aesthetician in Medellín`,
+    alt: `${site.profesional}, mobile nurse and aesthetician in Medellín, Cali and Bogotá`,
   },
   proceso: {
     eyebrow: 'How it works',
@@ -357,7 +395,8 @@ const en: typeof es = {
       { q: 'Who performs the treatments?', a: `${site.profesional}, a licensed nurse in Colombia (RETHUS ${site.rethus}), aesthetician and cosmetologist, with a master's in aesthetic medicine and training in facial harmonization.` },
       { q: 'Do you speak English?', a: "Yes, conversational English during your visit — and WhatsApp messages in English are no problem." },
       { q: 'Is it safe to do this at a hotel or Airbnb?', a: 'Yes: there is always an assessment first, we use sterile single-use supplies, and sealed product is opened in front of you.' },
-      { q: 'How far ahead do I need to book?', a: 'At least 2 hours. We work every day, including Sundays and holidays, from 8 am to 9 pm.' },
+      { q: 'Which cities do you cover?', a: 'Medellín and its metro area, Cali (Valle del Lili, Ciudad Jardín, Pance, Jamundí and southern Valle) and Bogotá. Send us your hotel or neighborhood and we’ll confirm.' },
+      { q: 'How far ahead do I need to book?', a: 'At least 2 hours, depending on availability in your city. We work every day, including Sundays and holidays, from 8 am to 9 pm.' },
       { q: 'How long does Botox last?', a: 'For most people, 3 to 6 months. It depends on metabolism, the area treated and how often you get it.' },
       { q: 'Can I fly or go out after treatment?', a: 'Usually yes, the same day. Avoid lying down and intense exercise for a few hours. Fillers and PRP can cause mild swelling, so plan them a few days before important photos.' },
       { q: 'Will I look "frozen"?', a: "That's not the goal. The dose is adjusted to soften lines while keeping your expression. You should look rested, not different." },
@@ -366,8 +405,8 @@ const en: typeof es = {
       { q: 'Can I book for a group?', a: 'Of course. We can treat several people in the same visit.' },
     ],
   },
-  cta: { h2: 'Book today,', h2em: 'see us today', p: 'With 2 hours’ notice we come to your hotel, Airbnb or home in Medellín.' },
-  footer: { legal: 'All procedures require a prior assessment. Results vary from person to person.', zona: 'Medellín & metro area · Every day, 8 am–9 pm' },
+  cta: { h2: 'Book today,', h2em: 'see us today', p: 'We come to your hotel, Airbnb or home in Medellín, Cali and Bogotá. Message us to check availability.' },
+  footer: { legal: 'All procedures require a prior assessment. Results vary from person to person.', zona: 'Medellín · Cali · Bogotá · Every day, 8 am–9 pm' },
   waAria: 'Message us on WhatsApp',
 };
 

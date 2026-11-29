@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import retratoBotox from '../assets/retrato-botox.jpg';
 import retratoConsultorio from '../assets/retrato-consultorio.jpg';
-import { site, waLink, igLink, zonas, suerosColor, precios, content, type Lang } from '../data/site';
+import { site, waLink, igLink, zonas, ciudades, belleza, suerosColor, precios, content, type Lang } from '../data/site';
 import '@fontsource/cormorant-garamond/500.css';
 import '@fontsource/cormorant-garamond/600.css';
 import '@fontsource/cormorant-garamond/500-italic.css';
@@ -30,8 +30,7 @@ const schema = {
       url: url(lang),
       telephone: `+${site.whatsapp}`,
       slogan: t.hero.eyebrow,
-      address: { '@type': 'PostalAddress', addressLocality: 'Medellín', addressRegion: 'Antioquia', addressCountry: 'CO' },
-      areaServed: [{ '@type': 'City', name: 'Medellín' }, ...zonas.map((z) => ({ '@type': 'Place', name: z }))],
+      areaServed: [...ciudades.map((c) => ({ '@type': 'City', name: c.ciudad })), ...zonas.map((z) => ({ '@type': 'Place', name: z }))],
       availableLanguage: ['es', 'en'],
       makesOffer: precios.map((p) => ({ '@type': 'Offer', name: p[lang], price: p.precio.replace(/\./g, ''), priceCurrency: 'COP' })),
     },
@@ -125,7 +124,14 @@ const schema = {
           </ul>
           <div class="zonas">
             <p class="zonas__label">{t.dom.zonasLabel}</p>
-            <ul>{zonas.map((z) => <li>{z}</li>)}</ul>
+            <div class="ciudades">
+              {ciudades.map((c) => (
+                <div class="ciudad">
+                  <h3>{c.ciudad}</h3>
+                  <ul>{c.zonas.map((z) => <li>{z}</li>)}</ul>
+                </div>
+              ))}
+            </div>
             <p class="zonas__nota">{t.dom.zonasNota}</p>
             <a class="link" href={waLink(t.dom.zonasMsg)} target="_blank" rel="noopener">{t.dom.zonasLink}</a>
           </div>
@@ -190,6 +196,25 @@ const schema = {
             ))}
           </ul>
           <p class="spa__cta"><a class="btn btn--ghost" href={waLink(t.spa.msg)} target="_blank" rel="noopener">{t.spa.cta}</a></p>
+        </div>
+      </section>
+
+      <section id="belleza" class="section">
+        <div class="wrap precios">
+          <header class="sec-head">
+            <p class="eyebrow">{t.belleza.eyebrow}</p>
+            <h2>{t.belleza.h2} <em>{t.belleza.h2em}</em></h2>
+            <p class="precios__nota">{t.belleza.lead}</p>
+            <a class="btn btn--ghost" href={waLink(t.belleza.msg)} target="_blank" rel="noopener">{t.belleza.cta}</a>
+          </header>
+          <ul class="precios__list precios__list--alt">
+            {belleza.map((b) => (
+              <li>
+                <div><strong>{b[lang]}</strong></div>
+                <span>{b.precio ? (lang === 'es' ? `$${b.precio}` : `COP ${b.precio.replace(/\./g, ',')}`) : <em>{t.belleza.consultar}</em>}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
