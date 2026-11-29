@@ -19,7 +19,7 @@ export const waLink = (msg: string) => `https://wa.me/${site.whatsapp}?text=${en
 
 export const zonas = ['El Poblado', 'Provenza', 'Laureles', 'Envigado', 'Sabaneta', 'Belén', 'Estadio', 'Itagüí', 'Bello', 'Llanogrande', 'Rionegro'];
 
-export const suerosColor = ['#E8A93B', '#E0762F', '#8A5BB8', '#6FA85A', '#4E8FCB', '#C9584F', '#3F6E8C'];
+export const suerosColor = ['#E8A93B', '#E0762F', '#8A5BB8', '#6FA85A', '#4E8FCB', '#C9584F'];
 
 // Preços em pesos colombianos, como a cliente informou
 type Precio = { es: string; en: string; notaEs?: string; notaEn?: string; precio: string; desde?: boolean };
@@ -28,7 +28,6 @@ export const precios: Precio[] = [
   // TODO: confirmar se o valor é por seringa (1 ml)
   { es: 'Relleno con ácido hialurónico', en: 'Hyaluronic acid filler', precio: '800.000' },
   { es: 'Plasma rico en plaquetas', en: 'PRP facial', notaEs: 'por sesión · mínimo 3 sesiones', notaEn: 'per session · minimum 3 sessions', precio: '130.000' },
-  { es: 'Tratamientos con péptidos', en: 'Peptide treatments', precio: '800.000', desde: true },
   { es: 'Aplicación de peptonas', en: 'Peptone application', precio: '80.000' },
   { es: 'Sueroterapia', en: 'IV therapy', precio: '100.000', desde: true },
   { es: 'Masaje relajante terapéutico', en: 'Therapeutic relaxing massage', precio: '130.000' },
@@ -137,7 +136,6 @@ const es = {
       { nombre: 'Detox', texto: 'Hidratación y nutrientes de apoyo a la función hepática.' },
       { nombre: 'Hidratación', texto: 'Líquidos y electrolitos para una hidratación profunda.' },
       { nombre: 'Resaca y recuperación', texto: 'Hidratación, electrolitos y vitaminas para recuperarte después de una noche larga.' },
-      { nombre: 'NAD+', texto: 'Coenzima ligada a la energía celular, muy usada en protocolos de bienestar.' },
     ],
   },
   spa: {
@@ -306,7 +304,6 @@ const en: typeof es = {
       { nombre: 'Detox', texto: 'Hydration and nutrients that support liver function.' },
       { nombre: 'Hydration', texto: 'Fluids and electrolytes for deep rehydration.' },
       { nombre: 'Hangover recovery', texto: 'Fluids, electrolytes and vitamins to bounce back after a long night out.' },
-      { nombre: 'NAD+', texto: 'A coenzyme linked to cellular energy, popular in wellness protocols.' },
     ],
   },
   spa: {
