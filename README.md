@@ -31,3 +31,10 @@ Briefing respondido em 27/11/2026 e aplicado. Pendências:
 - [ ] Logo em boa resolução e depoimentos
 - [ ] Domínio definitivo (ela quer ajuda para escolher)
 - [ ] Remover `<meta name="robots" content="noindex">` em `src/components/Landing.astro`
+
+## Rastreamento (mídia)
+- `src/components/Tracking.astro`
+- GTM carrega só se existir `PUBLIC_GTM_ID` na Vercel (é lida no build: depois de criar, faça Redeploy)
+- Evento no dataLayer: `whatsapp_click` com `wa_secao`, `wa_tratamento`, `wa_texto`, `idioma`, `origem`, `midia`, `campanha`
+- Visitas de campanha (utm_source, gclid, fbclid ou referência externa) anexam `(ref: origem/campanha)` à mensagem do WhatsApp, para atribuir a conversa à mídia
+- Use sempre UTM nos anúncios, por exemplo `?utm_source=meta&utm_medium=paid&utm_campaign=sueros-cali`

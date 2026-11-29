@@ -1,0 +1,75 @@
+---
+// Rastreamento para gestão de mídia.
+// - GTM só carrega se a variável PUBLIC_GTM_ID existir (Vercel → Environment Variables).
+// - Sempre: evento "whatsapp_click" no dataLayer + captura de UTM/gclid/fbclid.
+// - Se a visita veio de campanha, a mensagem do WhatsApp ganha um código de origem (ex.: "ref: google/botox-cali").
+const GTM = import.meta.env.PUBLIC_GTM_ID;
+---
+{GTM && (
+  <script is:inline define:vars={{ GTM }}>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+      j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', GTM);
+  </script>
+)}
+<script is:inline>
+  (function () {
+    var dl = (window.dataLayer = window.dataLayer || []);
+    var KEY = 'bda_attr';
+    var params = new URLSearchParams(location.search);
+    var campos = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'];
+
+    // primeira origem da sessão vence (não sobrescreve ao navegar ES ↔ EN)
+    var attr = null;
+    try { attr = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!attr) {
+      attr = {};
+      campos.forEach(function (c) { var v = params.get(c); if (v) attr[c] = v.slice(0, 80); });
+      if (!attr.utm_source) {
+        if (attr.gclid) attr.utm_source = 'google';
+        else if (attr.fbclid) attr.utm_source = 'meta';
+        else if (document.referrer && document.referrer.indexOf(location.host) < 0) {
+          try { attr.utm_source = new URL(document.referrer).hostname.replace(/^www\./, ''); attr.utm_medium = 'referral'; } catch (e) {}
+        }
+      }
+      try { sessionStorage.setItem(KEY, JSON.stringify(attr)); } catch (e) {}
+    }
+
+    var ref = '';
+    if (attr.utm_source) {
+      ref = attr.utm_source + (attr.utm_campaign ? '/' + attr.utm_campaign : '');
+    }
+    var lang = document.documentElement.lang.indexOf('en') === 0 ? 'en' : 'es';
+
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
+      var sec = a.closest('section[id], header, footer');
+      var secao = sec ? (sec.id || sec.tagName.toLowerCase()) : (a.classList.contains('wa-float') ? 'flutuante' : 'outro');
+      var item = a.closest('[id]');
+      var trat = item && item !== sec ? item.id : '';
+      // anexa a origem à mensagem (só quando veio de campanha/referência)
+      if (ref) {
+        try {
+          var u = new URL(a.href);
+          var t = u.searchParams.get('text') || '';
+          if (t.indexOf('(ref:') < 0) { u.searchParams.set('text', t + ' (ref: ' + ref + ')'); a.href = u.toString(); }
+        } catch (e) {}
+      }
+      a.addEventListener('click', function () {
+        dl.push({
+          event: 'whatsapp_click',
+          wa_secao: secao,
+          wa_tratamento: trat,
+          wa_texto: (a.textContent || '').trim().slice(0, 60),
+          idioma: lang,
+          origem: attr.utm_source || 'direto',
+          midia: attr.utm_medium || '',
+          campanha: attr.utm_campaign || '',
+        });
+      });
+    });
+
+    // briefing não deve ser medido como lead
+  })();
+</script>
