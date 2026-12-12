@@ -1,4 +1,4 @@
-// Dados centrais do site (ES + EN) — Bienestar desde Adentro (Medellín).
+// Dados centrais do site (ES + EN) — April Spa (Medellín).
 // Posicionamento: Enfermera Jefe Elizabeth Vargas + equipe de apoio para estética,
 // bem-estar, spa e beleza a domicílio e em hotéis em Medellín.
 
@@ -7,7 +7,7 @@ export type Lang = 'es' | 'en';
 const siteUrl = (import.meta.env.PUBLIC_SITE_URL || 'https://el-capri.vercel.app').replace(/\/$/, '');
 
 export const site = {
-  marca: 'Bienestar desde Adentro',
+  marca: 'April Spa',
   profesional: 'Elizabeth Vargas',
   rethus: '1024556189',
   ciudad: 'Medellín',

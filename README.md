@@ -1,6 +1,6 @@
-# Bienestar desde Adentro — Medellín (repositório `el-capri`)
+# April Spa — Medellín (repositório `el-capri`)
 
-Landing page bilíngue em **Astro** para **Bienestar desde Adentro**, liderada pela **Enfermera Jefe Elizabeth Vargas** (RETHUS `1024556189`) junto à sua **equipe de apoio** para estética clínica, sueroterapia, spa e beleza **a domicílio e em hotéis em Medellín**.
+Landing page bilíngue em **Astro** para **April Spa**, liderada pela **Enfermera Jefe Elizabeth Vargas** (RETHUS `1024556189`) junto à sua **equipe de apoio** para estética clínica, sueroterapia, spa e beleza **a domicílio e em hotéis em Medellín**.
 
 - Espanhol (`es-CO`): `/`
 - Inglês (`en`): `/en/`
@@ -17,7 +17,7 @@ npm run build    # gera dist/
 ```
 
 ## Variáveis de ambiente na Vercel
-- `PUBLIC_SITE_URL` — domínio oficial sem barra final (ex.: `https://bienestardesdeadentro.co`). Atualiza automaticamente `canonical`, `hreflang`, `og:image`, `robots.txt` e `sitemap.xml` no próximo deploy.
+- `PUBLIC_SITE_URL` — domínio oficial sem barra final (ex.: `https://aprilspa.co`). Atualiza automaticamente `canonical`, `hreflang`, `og:image`, `robots.txt` e `sitemap.xml` no próximo deploy.
 - `PUBLIC_GTM_ID` — ID do Google Tag Manager (ex.: `GTM-XXXXXXX`) para ativar a medição de `whatsapp_click` em produção.
 - `BRIEFING_PASSWORD` — senha HTTP Basic Auth da rota interna `/briefing`.
 
