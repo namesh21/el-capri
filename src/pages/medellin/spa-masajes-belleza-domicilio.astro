@@ -1,0 +1,62 @@
+---
+import LocalGuide from '../../components/LocalGuide.astro';
+import { site } from '../../data/site';
+---
+<LocalGuide
+  lang="es"
+  path="/medellin/spa-masajes-belleza-domicilio/"
+  altPath="/en/medellin-hotel-iv-therapy-aesthetics/"
+  title={`Spa, Masaje Post-Quirúrgico y Belleza a Domicilio en Medellín | ${site.marca}`}
+  description="Masaje relajante, masaje post-quirúrgico en casa u hotel, limpieza facial profunda, maderoterapia, cabello y uñas a domicilio en Medellín (El Poblado, Laureles, Envigado, Sabaneta) con el equipo de April Spa."
+  serviceName="Spa, masajes y belleza a domicilio en Medellín"
+  kicker="Medellín · Spa, recuperación post-quirúrgica y belleza"
+  h1="Spa, masajes y belleza"
+  h1em="en tu casa u hotel en Medellín"
+  lead="Nuestro equipo de apoyo en bienestar y belleza llega con camilla, insumos y herramientas a tu casa, apartamento de recuperación u hotel en Medellín — bajo los estándares de higiene y coordinación de April Spa."
+  waMsg="Hola, quiero agendar spa, masaje o servicios de belleza a domicilio en Medellín"
+  ctaLabel="Agendar spa o belleza"
+  sections={[
+    {
+      h2: 'Masaje post-quirúrgico y bienestar en tu lugar de recuperación en Medellín',
+      p: [
+        'Medellín recibe cada año a miles de pacientes de cirugía estética que prefieren evitar desplazamientos incómodos durante sus primeros días de recuperación. Nuestro equipo realiza masaje post-quirúrgico directamente en tu apartamento, casa de recuperación u hotel en El Poblado, Laureles, Envigado o Sabaneta.',
+        'Además, ofrecemos sesiones de descanso profundo y renovación facial sin que tengas que salir de tu habitación.',
+      ],
+      bullets: [
+        'Masaje post-quirúrgico (1 h): acompañamiento cuidadoso para tu recuperación después de cirugía estética.',
+        'Masaje relajante terapéutico (1 h 20 min): aromaterapia, chocolaterapia, piedras volcánicas o bambú.',
+        'Limpieza facial profunda (1 h 20 min): higiene, extracción suave e hidratación.',
+        'Masajes reductores (1 h o más): maderoterapia, gimnasia pasiva, vacumterapia y gel reductor por paquetes.',
+      ],
+    },
+    {
+      h2: 'Cabello y uñas a domicilio en la misma visita',
+      p: [
+        'Nuestras especialistas de belleza se integran a tu jornada en casa o en el hotel para que resuelvas colorimetría, tinte, corte, cepillado, manicure semipermanente, uñas press on o pedicure sin salir ni coordinar múltiples proveedores.',
+      ],
+    },
+  ]}
+  ratesTitle="Tarifas de spa y belleza en Medellín (COP)"
+  rates={[
+    { name: 'Masaje relajante terapéutico (1 h 20 min)', price: '$130.000' },
+    { name: 'Reducción de medidas (manual, sin aparatología)', price: 'desde $300.000' },
+    { name: 'Masaje post-quirúrgico (1 h) / Limpieza facial (1 h 20 min)', price: 'Consultar' },
+    { name: 'Tinte + cepillado', price: '$50.000' },
+    { name: 'Manicure semipermanente / Uñas press on', price: '$28.000 / $60.000' },
+    { name: 'Corte / Cepillado / Pedicure', price: '$12.000 / $15.000 / $14.000' },
+  ]}
+  faqs={[
+    {
+      q: '¿Llevan camilla y todo el material para los masajes en casa u hotel?',
+      a: 'Sí. Nuestro equipo lleva todo lo necesario; solo requerimos un espacio tranquilo en tu casa, apartamento u hotel en Medellín.',
+    },
+    {
+      q: '¿Puedo reservar cabello y uñas junto con masaje o sueroterapia?',
+      a: 'Sí. Coordinamos los horarios para que recibas varios servicios en una misma jornada. Para citas solo de belleza a domicilio puede aplicar consumo mínimo según la zona.',
+    },
+    {
+      q: '¿Atienden domingos y festivos en Medellín?',
+      a: 'Sí, todos los días del año de 8 a. m. a 9 p. m., con mínimo 2 horas de anticipación.',
+    },
+  ]}
+/>

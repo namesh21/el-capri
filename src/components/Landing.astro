@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import retratoBotox from '../assets/retrato-botox.jpg';
-import { site, waLink, igLink, zonasMedellin, belleza, precios, content, type Lang } from '../data/site';
+import { site, waLink, igLink, zonasMedellin, corredoresMedellin, guiasLocales, belleza, precios, content, type Lang } from '../data/site';
 import '@fontsource/cormorant-garamond/500.css';
 import '@fontsource/cormorant-garamond/600.css';
 import '@fontsource/cormorant-garamond/500-italic.css';
@@ -23,13 +23,42 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'HealthAndBeautyBusiness',
+      '@type': ['HealthAndBeautyBusiness', 'MedicalBusiness'],
+      '@id': `${site.url}/#business`,
       name: site.marca,
       description: t.description,
       image: ogImageUrl,
-      founder: { '@type': 'Person', name: site.profesional, jobTitle: t.titulo },
+      logo: new URL('/favicon.svg', site.url).href,
+      founder: {
+        '@type': 'Person',
+        name: site.profesional,
+        jobTitle: t.titulo,
+        identifier: `RETHUS ${site.rethus}`,
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Medellín',
+        addressRegion: 'Antioquia',
+        addressCountry: 'CO',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 6.2088,
+        longitude: -75.567,
+      },
+      serviceArea: {
+        '@type': 'GeoCircle',
+        geoMidpoint: {
+          '@type': 'GeoCoordinates',
+          latitude: 6.2088,
+          longitude: -75.567,
+        },
+        geoRadius: 35000,
+      },
       sameAs: [igLink],
       priceRange: '$100.000 – $1.200.000 COP',
+      currenciesAccepted: 'COP',
+      paymentAccepted: 'Cash, Bank Transfer',
       openingHoursSpecification: [
         {
           '@type': 'OpeningHoursSpecification',
@@ -42,18 +71,42 @@ const schema = {
       telephone: `+${site.whatsapp}`,
       slogan: t.hero.eyebrow,
       areaServed: [
-        { '@type': 'City', name: site.ciudad },
-        ...zonasMedellin.map((z) => ({ '@type': 'Place', name: `${z}, ${site.ciudad}` })),
+        { '@type': 'City', name: 'Medellín' },
+        { '@type': 'AdministrativeArea', name: 'Valle de Aburrá, Antioquia' },
+        { '@type': 'AdministrativeArea', name: 'Oriente Antioqueño, Antioquia' },
+        ...zonasMedellin.map((z) => ({ '@type': 'Place', name: `${z}, Medellín, Antioquia` })),
       ],
-      availableLanguage: ['es', 'en'],
-      makesOffer: precios
-        .filter((p) => p.precio)
-        .map((p) => ({
-          '@type': 'Offer',
-          name: p[lang],
-          price: p.precio!.replace(/\./g, ''),
-          priceCurrency: 'COP',
-        })),
+      availableLanguage: ['es-CO', 'en'],
+      knowsAbout: [
+        'Botox a domicilio en Medellín',
+        'Ácido hialurónico en Medellín',
+        'Sueroterapia intravenosa en Medellín',
+        'Masaje post-quirúrgico y drenaje linfático en Medellín',
+        'Spa y belleza en hoteles de El Poblado y Laureles',
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: lang === 'es' ? 'Servicios de April Spa en Medellín' : 'April Spa Medellín Services',
+        itemListElement: [
+          ...precios.map((p) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: p[lang], areaServed: 'Medellín, Antioquia' },
+            ...(p.precio ? { price: p.precio.replace(/\./g, ''), priceCurrency: 'COP' } : {}),
+          })),
+          ...belleza.map((b) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: b[lang], areaServed: 'Medellín, Antioquia' },
+            ...(b.precio ? { price: b.precio.replace(/\./g, ''), priceCurrency: 'COP' } : {}),
+          })),
+        ],
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: site.url,
+      name: site.marca,
+      inLanguage: ['es-CO', 'en'],
     },
     {
       '@type': 'FAQPage',
@@ -92,6 +145,10 @@ const schema = {
     <meta name="twitter:title" content={t.title} />
     <meta name="twitter:description" content={t.description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="geo.region" content="CO-ANT" />
+    <meta name="geo.placename" content="Medellín, Antioquia, Colombia" />
+    <meta name="geo.position" content="6.2088;-75.5670" />
+    <meta name="ICBM" content="6.2088, -75.5670" />
     <meta name="theme-color" content="#6b0f20" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -180,7 +237,17 @@ const schema = {
             <p class="lead">{t.dom.intro}</p>
             <div class="zonas">
               <p class="zonas__label">{t.dom.zonasLabel}</p>
-              <p class="zonas__inline">{zonasMedellin.join(' · ')}</p>
+              <dl class="corredores">
+                {corredoresMedellin.map((c) => (
+                  <div>
+                    <dt>{c[lang].zona}</dt>
+                    <dd>
+                      <span class="corredores__barrios">{c[lang].barrios}</span>
+                      <span class="corredores__nota">{c[lang].nota}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
               <p class="zonas__nota">{t.dom.zonasNota}</p>
               <a class="link" href={waLink(t.dom.zonasMsg)} target="_blank" rel="noopener">{t.dom.zonasLink}</a>
             </div>
@@ -206,7 +273,10 @@ const schema = {
               <p class="kicker">{t.tx.kicker}</p>
               <h2>{t.tx.h2}</h2>
             </div>
-            <p class="sec-head__note">{t.tx.lead}</p>
+            <div>
+              <p class="sec-head__note">{t.tx.lead}</p>
+              <p class="sec-head__guide"><a class="link" href={t.tx.guideHref}>{t.tx.guideLabel}</a></p>
+            </div>
           </header>
           <ol class="tx">
             {t.tx.items.map((i, n) => (
@@ -235,7 +305,10 @@ const schema = {
             <p class="kicker">{t.sueros.kicker}</p>
             <h2>{t.sueros.h2}</h2>
             <p class="lead">{t.sueros.lead}</p>
-            <a class="btn btn--ghost" href={waLink(t.sueros.msg)} target="_blank" rel="noopener">{t.sueros.cta}</a>
+            <div class="sueros__actions">
+              <a class="btn btn--ghost" href={waLink(t.sueros.msg)} target="_blank" rel="noopener">{t.sueros.cta}</a>
+              <a class="link" href={t.sueros.guideHref}>{t.sueros.guideLabel}</a>
+            </div>
           </div>
           <ol class="iv-menu">
             {t.sueros.items.map((s, n) => (
@@ -258,7 +331,10 @@ const schema = {
               <p class="kicker">{t.spa.kicker}</p>
               <h2>{t.spa.h2}</h2>
             </div>
-            <p class="sec-head__note">{t.spa.lead}</p>
+            <div>
+              <p class="sec-head__note">{t.spa.lead}</p>
+              <p class="sec-head__guide"><a class="link" href={t.spa.guideHref}>{t.spa.guideLabel}</a></p>
+            </div>
           </header>
 
           <ul class="spa-menu">
@@ -387,6 +463,14 @@ const schema = {
         <div>
           <strong>{site.marca}</strong>
           <p>{site.profesional} · {t.registro}<br />{t.footer.zona}<br /><a href={igLink} target="_blank" rel="noopener">Instagram @{site.instagram}</a></p>
+        </div>
+        <div class="footer__guides">
+          <p class="footer__title">{t.footer.guidesTitle}</p>
+          <ul>
+            {guiasLocales[lang].map((g) => (
+              <li><a href={g.href}>{g.label}</a></li>
+            ))}
+          </ul>
         </div>
         <p class="footer__legal">
           {t.footer.legal}<br />

@@ -1,0 +1,263 @@
+---
+import { site, waLink, igLink, corredoresMedellin, guiasLocales, type Lang } from '../data/site';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/jost/400.css';
+import '@fontsource/jost/500.css';
+import '@fontsource/jost/600.css';
+import '../styles/global.css';
+import Tracking from './Tracking.astro';
+
+export interface GuideSection {
+  h2: string;
+  p: string[];
+  bullets?: string[];
+}
+
+export interface GuideRate {
+  name: string;
+  price: string;
+}
+
+export interface GuideFaq {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  lang: Lang;
+  path: string;
+  altPath?: string;
+  title: string;
+  description: string;
+  serviceName: string;
+  kicker: string;
+  h1: string;
+  h1em: string;
+  lead: string;
+  waMsg: string;
+  ctaLabel: string;
+  sections: GuideSection[];
+  ratesTitle: string;
+  rates: GuideRate[];
+  faqs: GuideFaq[];
+}
+
+const {
+  lang,
+  path,
+  altPath,
+  title,
+  description,
+  serviceName,
+  kicker,
+  h1,
+  h1em,
+  lead,
+  waMsg,
+  ctaLabel,
+  sections,
+  ratesTitle,
+  rates,
+  faqs,
+} = Astro.props;
+
+const canonical = new URL(path, site.url).href;
+const homePath = lang === 'es' ? '/' : '/en/';
+const homeUrl = new URL(homePath, site.url).href;
+const ogImageUrl = new URL('/og-image.jpg', site.url).href;
+const privacyPath = lang === 'es' ? '/privacidad/' : '/en/privacy/';
+const otherLang: Lang = lang === 'es' ? 'en' : 'es';
+const otherHref = altPath || (lang === 'es' ? '/en/' : '/');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: site.marca, item: homeUrl },
+        { '@type': 'ListItem', position: 2, name: serviceName, item: canonical },
+      ],
+    },
+    {
+      '@type': 'Service',
+      name: serviceName,
+      description,
+      url: canonical,
+      provider: {
+        '@type': ['HealthAndBeautyBusiness', 'MedicalBusiness'],
+        '@id': `${site.url}/#business`,
+        name: site.marca,
+        telephone: `+${site.whatsapp}`,
+      },
+      areaServed: {
+        '@type': 'City',
+        name: 'Medellín, Antioquia, Colombia',
+      },
+      availableChannel: {
+        '@type': 'ServiceChannel',
+        serviceLocation: {
+          '@type': 'Place',
+          name: 'At-home & in-hotel visits across Medellín, Valle de Aburrá and Rionegro',
+        },
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      inLanguage: lang === 'es' ? 'es-CO' : 'en',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang={lang === 'es' ? 'es-CO' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {altPath && (
+      <>
+        <link rel="alternate" hreflang={lang === 'es' ? 'es-CO' : 'en'} href={canonical} />
+        <link rel="alternate" hreflang={otherLang === 'es' ? 'es-CO' : 'en'} href={new URL(altPath, site.url).href} />
+      </>
+    )}
+    <meta name="geo.region" content="CO-ANT" />
+    <meta name="geo.placename" content="Medellín, Antioquia, Colombia" />
+    <meta name="geo.position" content="6.2088;-75.5670" />
+    <meta name="ICBM" content="6.2088, -75.5670" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content={site.marca} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="theme-color" content="#6b0f20" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar__in">
+        <a href={homePath} class="brand" aria-label={site.marca}>
+          <svg class="brand__mark" viewBox="0 0 32 44" aria-hidden="true">
+            <path d="M16 2C16 2 3 18 3 28a13 13 0 0 0 26 0C29 18 16 2 16 2Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path d="M16 20v17M11 28h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span class="brand__txt">April Spa<small>medellín</small></span>
+        </a>
+        <div class="topbar__actions">
+          <div class="lang" role="group" aria-label="Idioma / Language">
+            <a href={lang === 'es' ? path : otherHref} aria-current={lang === 'es' ? 'true' : undefined} hreflang="es">ES</a>
+            <a href={lang === 'en' ? path : otherHref} aria-current={lang === 'en' ? 'true' : undefined} hreflang="en">EN</a>
+          </div>
+          <a class="btn btn--sm" href={waLink(waMsg)} target="_blank" rel="noopener">{lang === 'es' ? 'Agendar' : 'Book'}</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap guide-page">
+      <nav class="guide-crumb" aria-label="Breadcrumb">
+        <a href={homePath}>{site.marca}</a>
+        <span aria-hidden="true">/</span>
+        <span>{serviceName}</span>
+      </nav>
+
+      <p class="kicker">{kicker}</p>
+      <h1>{h1} <em>{h1em}</em></h1>
+      <p class="lead">{lead}</p>
+
+      <div class="guide-cta-row">
+        <a class="btn" href={waLink(waMsg)} target="_blank" rel="noopener">{ctaLabel}</a>
+        <a class="link" href={homePath}>{lang === 'es' ? 'Ver portada completa →' : 'See full overview →'}</a>
+      </div>
+
+      {sections.map((s) => (
+        <section class="guide-sec">
+          <h2>{s.h2}</h2>
+          {s.p.map((text) => <p>{text}</p>)}
+          {s.bullets && (
+            <ul>
+              {s.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+          )}
+        </section>
+      ))}
+
+      <section class="guide-sec">
+        <h2>{ratesTitle}</h2>
+        <ul class="guide-rates">
+          {rates.map((r) => (
+            <li>
+              <strong>{r.name}</strong>
+              <span>{r.price}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="guide-sec">
+        <h2>{lang === 'es' ? 'Cobertura en Medellín y área metropolitana' : 'Coverage across Medellín & metro area'}</h2>
+        <dl class="corredores">
+          {corredoresMedellin.map((c) => (
+            <div>
+              <dt>{c[lang].zona}</dt>
+              <dd>
+                <span class="corredores__barrios">{c[lang].barrios}</span>
+                <span class="corredores__nota">{c[lang].nota}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="guide-sec">
+        <h2>{lang === 'es' ? 'Preguntas frecuentes en Medellín' : 'Frequently asked questions in Medellín'}</h2>
+        <div class="faq__list">
+          {faqs.map((f) => (
+            <details><summary>{f.q}</summary><p>{f.a}</p></details>
+          ))}
+        </div>
+      </section>
+
+      <section class="guide-sec">
+        <h2>{lang === 'es' ? 'Otras guías locales de April Spa' : 'More Medellín service guides'}</h2>
+        <div class="guide-links">
+          {guiasLocales[lang].filter((g) => g.href !== path).map((g) => (
+            <a class="link" href={g.href}>{g.label} →</a>
+          ))}
+          <a class="link" href={privacyPath}>{lang === 'es' ? 'Política de privacidad (Ley 1581)' : 'Privacy Policy (Law 1581)'}</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__in">
+        <div>
+          <strong>{site.marca}</strong>
+          <p>{site.profesional} · {lang === 'es' ? `Enfermera Jefe · RETHUS ${site.rethus}` : `Head Nurse (RN) · RETHUS ${site.rethus}`}<br />Medellín, Antioquia, Colombia · {site.whatsappVisible}<br /><a href={igLink} target="_blank" rel="noopener">Instagram @{site.instagram}</a></p>
+        </div>
+        <p class="footer__legal">
+          {lang === 'es' ? 'Los procedimientos clínicos requieren valoración previa.' : 'Clinical procedures require prior assessment.'}<br />
+          <a href={privacyPath}>{lang === 'es' ? 'Política de privacidad (Habeas Data)' : 'Privacy Policy (Habeas Data)'}</a> · <a href={homePath}>{lang === 'es' ? 'Portada principal' : 'Main page'}</a>
+        </p>
+      </div>
+    </footer>
+    <Tracking />
+  </body>
+</html>

@@ -21,6 +21,38 @@ const pages = [
     priority: '0.9',
   },
   {
+    loc: '/medellin/botox-estetica-domicilio/',
+    alternates: [
+      { hreflang: 'es-CO', href: '/medellin/botox-estetica-domicilio/' },
+      { hreflang: 'en', href: '/en/medellin-hotel-iv-therapy-aesthetics/' },
+    ],
+    priority: '0.85',
+  },
+  {
+    loc: '/medellin/sueroterapia-domicilio/',
+    alternates: [
+      { hreflang: 'es-CO', href: '/medellin/sueroterapia-domicilio/' },
+      { hreflang: 'en', href: '/en/medellin-hotel-iv-therapy-aesthetics/' },
+    ],
+    priority: '0.85',
+  },
+  {
+    loc: '/medellin/spa-masajes-belleza-domicilio/',
+    alternates: [
+      { hreflang: 'es-CO', href: '/medellin/spa-masajes-belleza-domicilio/' },
+      { hreflang: 'en', href: '/en/medellin-hotel-iv-therapy-aesthetics/' },
+    ],
+    priority: '0.85',
+  },
+  {
+    loc: '/en/medellin-hotel-iv-therapy-aesthetics/',
+    alternates: [
+      { hreflang: 'en', href: '/en/medellin-hotel-iv-therapy-aesthetics/' },
+      { hreflang: 'es-CO', href: '/medellin/sueroterapia-domicilio/' },
+    ],
+    priority: '0.85',
+  },
+  {
     loc: '/privacidad/',
     alternates: [
       { hreflang: 'es-CO', href: '/privacidad/' },

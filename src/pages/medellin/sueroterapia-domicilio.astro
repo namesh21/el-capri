@@ -1,0 +1,61 @@
+---
+import LocalGuide from '../../components/LocalGuide.astro';
+import { site } from '../../data/site';
+---
+<LocalGuide
+  lang="es"
+  path="/medellin/sueroterapia-domicilio/"
+  altPath="/en/medellin-hotel-iv-therapy-aesthetics/"
+  title={`Sueroterapia a Domicilio y en Hoteles en Medellín (Vitaminas IV) | ${site.marca}`}
+  description="Sueroterapia intravenosa a domicilio y en hoteles en Medellín: hidratación, multivitamínico, vitamina C, detox, antienvejecimiento y recuperación de resaca o vuelos al Aeropuerto JMC (MDE). Desde $100.000 COP."
+  serviceName="Sueroterapia a domicilio en Medellín"
+  kicker="Medellín · Sueroterapia IV en casa, oficina u hotel"
+  h1="Sueroterapia a domicilio"
+  h1em="y en hoteles en Medellín"
+  lead={`Fórmulas intravenosas de vitaminas, minerales y electrolitos aplicadas por ${site.profesional}, Enfermera Jefe (RETHUS ${site.rethus}), con acompañamiento clínico continuo durante toda la sesión en Medellín y el Oriente Antioqueño.`}
+  waMsg="Hola Elizabeth, quiero agendar sueroterapia a domicilio o en hotel en Medellín"
+  ctaLabel="Agendar sueroterapia hoy"
+  sections={[
+    {
+      h2: 'Recuperación rápida tras vuelos (MDE), la altura de Medellín o jornadas largas',
+      p: [
+        'Medellín se encuentra a 1.495 metros sobre el nivel del mar y muchos visitantes llegan tras vuelos largos al Aeropuerto Internacional José María Córdova (Rionegro / MDE). La sueroterapia intravenosa en tu habitación o casa permite hidratar y reponer micronutrientes sin moverte ni perder el día en traslados.',
+        'La sesión dura aproximadamente 1 hora: puedes descansar, responder mensajes o trabajar mientras nuestro equipo permanece contigo en todo momento.',
+      ],
+      bullets: [
+        'Multivitamínico: complejo B, B12, zinc y magnesio para cansancio y vitalidad diaria.',
+        'Megadosis de vitamina C: soporte antioxidante y apoyo a la síntesis de colágeno.',
+        'Antienvejecimiento: antioxidantes orientados a piel y estrés oxidativo.',
+        'Detox: hidratación y micronutrientes de apoyo a la función hepática.',
+        'Hidratación profunda: líquidos y electrolitos para recuperación física o post-vuelo.',
+        'Resaca y recuperación: electrolitos y vitaminas tras una noche larga en Provenza o El Poblado.',
+      ],
+    },
+    {
+      h2: 'Sesiones individuales o para grupos en casas, fincas y Airbnbs',
+      p: [
+        'Atendemos tanto a una persona como a grupos completos en apartamentos de El Poblado, Laureles, Envigado o fincas en Llanogrande y Rionegro. También puedes combinar tu suero con un masaje relajante terapéutico realizado por nuestro equipo de spa.',
+      ],
+    },
+  ]}
+  ratesTitle="Tarifas de referencia de sueroterapia en Medellín"
+  rates={[
+    { name: 'Sueroterapia intravenosa (según fórmula)', price: 'desde $100.000' },
+    { name: 'Masaje relajante terapéutico complementario (1 h 20 min)', price: '$130.000' },
+    { name: 'Grupos en hotel, Airbnb o finca (Llanogrande / Medellín)', price: 'Cotización por grupo' },
+  ]}
+  faqs={[
+    {
+      q: '¿Cuánto tarda en llegar el equipo para una sueroterapia en Medellín?',
+      a: 'Atendemos todos los días — incluidos domingos y festivos — de 8 a. m. a 9 p. m. con mínimo 2 horas de anticipación, según disponibilidad en tu sector.',
+    },
+    {
+      q: '¿Es seguro recibir un suero intravenoso en un hotel o Airbnb?',
+      a: 'Sí. Antes de iniciar realizamos valoración de antecedentes, utilizamos material estéril de un solo uso y la Enfermera Jefe supervisa toda la infusión.',
+    },
+    {
+      q: '¿Cubren Rionegro, Llanogrande y hoteles cerca del aeropuerto JMC?',
+      a: 'Sí. Además de El Poblado, Provenza, Laureles, Envigado y Sabaneta, cubrimos Llanogrande y Rionegro. Escríbenos tu ubicación por WhatsApp para confirmar el desplazamiento.',
+    },
+  ]}
+/>

@@ -1,0 +1,61 @@
+---
+import LocalGuide from '../../components/LocalGuide.astro';
+import { site } from '../../data/site';
+---
+<LocalGuide
+  lang="es"
+  path="/medellin/botox-estetica-domicilio/"
+  altPath="/en/medellin-hotel-iv-therapy-aesthetics/"
+  title={`Botox, Ácido Hialurónico y Plasma Facial a Domicilio en Medellín | ${site.marca}`}
+  description="Botox full face, rellenos con ácido hialurónico, PRP y skinboosters a domicilio y en hoteles en Medellín (El Poblado, Laureles, Envigado, Sabaneta, Llanogrande). Dirigido por Enfermera Jefe (RETHUS 1024556189)."
+  serviceName="Botox y estética facial a domicilio en Medellín"
+  kicker="Medellín · Estética clínica a domicilio y en hoteles"
+  h1="Botox y estética facial"
+  h1em="en tu casa u hotel en Medellín"
+  lead={`Procedimientos faciales realizados por ${site.profesional}, Enfermera Jefe (RETHUS ${site.rethus}) con máster en medicina estética, directamente en tu casa, apartamento u hotel en Medellín, todos los días de 8 a. m. a 9 p. m.`}
+  waMsg="Hola Elizabeth, quiero información sobre Botox o estética facial a domicilio en Medellín"
+  ctaLabel="Agendar valoración en Medellín"
+  sections={[
+    {
+      h2: 'Estética facial con criterio clínico, sin salir de tu espacio',
+      p: [
+        'Hacerte toxina botulínica o ácido hialurónico en Medellín ya no implica atravesar el tráfico de la Avenida El Poblado, Las Palmas o cuadrar tu día según el pico y placa. Llevamos material estéril de un solo uso y abrimos el producto sellado frente a ti, tras una valoración previa cuidadosa.',
+        'Buscamos resultados descansados y proporcionados — nunca un rostro rígido — con seguimiento directo por WhatsApp y control posterior incluido.',
+      ],
+      bullets: [
+        'Botox (toxina botulínica): frente, entrecejo y patas de gallo; sesión de 1 hora, efecto pleno a las 2 semanas.',
+        'Ácido hialurónico: labios, ojeras, surcos y perfilado mandibular con resultado inmediato.',
+        'Plasma rico en plaquetas (PRP): estimulación de colágeno combinada con limpieza facial profunda (2 horas).',
+        'Skinboosters / mesoterapia y enzimas lipolíticas: planes personalizados según evaluación de piel y zona.',
+      ],
+    },
+    {
+      h2: 'Combina estética facial con sueroterapia, spa o belleza en la misma visita',
+      p: [
+        'En April Spa, Elizabeth Vargas lidera los procedimientos clínicos y coordina a su equipo de apoyo en spa, masajes, cabello y uñas. Muchas clientas en El Poblado, Laureles y Envigado aprovechan la misma visita para combinar Botox o plasma con un suero hidratante o manicure en casa.',
+      ],
+    },
+  ]}
+  ratesTitle="Tarifas de referencia en Medellín (COP)"
+  rates={[
+    { name: 'Botox full face', price: '$1.200.000' },
+    { name: 'Relleno con ácido hialurónico (según valoración)', price: '$800.000' },
+    { name: 'Plasma rico en plaquetas (PRP + limpieza facial, mín. 3 sesiones)', price: '$130.000' },
+    { name: 'Skinboosters / Mesoterapia', price: 'Según valoración' },
+    { name: 'Enzimas y lipolíticos', price: 'Según valoración' },
+  ]}
+  faqs={[
+    {
+      q: '¿Quién aplica el Botox y el ácido hialurónico en Medellín?',
+      a: `Todos los procedimientos faciales inyectables son realizados personalmente por ${site.profesional}, Enfermera Jefe (RETHUS ${site.rethus}), esteticista y cosmetóloga con máster en medicina estética y formación en armonización facial.`,
+    },
+    {
+      q: '¿Atienden en hoteles y Airbnbs de El Poblado, Provenza y Laureles?',
+      a: 'Sí. Vamos a hoteles boutique, Airbnbs, apartamentos y casas en El Poblado, Provenza, Manila, Laureles, Envigado, Sabaneta, Belén, Llanogrande y Rionegro con mínimo 2 horas de anticipación.',
+    },
+    {
+      q: '¿El control posterior está incluido en el precio?',
+      a: 'Sí. Tanto el seguimiento por WhatsApp como el control posterior están incluidos en los procedimientos clínicos.',
+    },
+  ]}
+/>

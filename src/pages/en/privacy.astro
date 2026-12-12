@@ -1,5 +1,5 @@
 ---
-import { site, waLink } from '../../data/site';
+import { site, waLink, igLink } from '../../data/site';
 import '@fontsource/cormorant-garamond/500.css';
 import '@fontsource/cormorant-garamond/600.css';
 import '@fontsource/cormorant-garamond/500-italic.css';
@@ -10,18 +10,21 @@ import '../../styles/global.css';
 
 const canonical = new URL('/en/privacy/', site.url).href;
 const esUrl = new URL('/privacidad/', site.url).href;
+const effectiveDate = 'December 12, 2026';
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Privacy Policy & Data Protection | {site.marca}</title>
-    <meta name="description" content={`Privacy and personal data protection policy (Colombian Law 1581 of 2012) for ${site.marca} in Medellín.`} />
+    <title>Privacy & Personal Data Protection Policy (Colombian Law 1581) | {site.marca} Medellín</title>
+    <meta name="description" content={`Personal data protection and Habeas Data policy for ${site.marca} in Medellín under Colombian Statutory Law 1581 of 2012, Decree 1377 of 2013 (Decree 1074 of 2015), and SIC guidelines.`} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="es-CO" href={esUrl} />
     <link rel="alternate" hreflang="en" href={canonical} />
-    <meta name="theme-color" content="#7a1023" />
+    <meta name="geo.region" content="CO-ANT" />
+    <meta name="geo.placename" content="Medellín, Antioquia, Colombia" />
+    <meta name="theme-color" content="#6b0f20" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
@@ -29,8 +32,8 @@ const esUrl = new URL('/privacidad/', site.url).href;
       <div class="wrap topbar__in">
         <a href="/en/" class="brand" aria-label={site.marca}>
           <svg class="brand__mark" viewBox="0 0 32 44" aria-hidden="true">
-            <path d="M16 2C16 2 3 18 3 28a13 13 0 0 0 26 0C29 18 16 2 16 2Z" fill="none" stroke="currentColor" stroke-width="1.6" />
-            <path d="M16 20v17M11 28h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M16 2C16 2 3 18 3 28a13 13 0 0 0 26 0C29 18 16 2 16 2Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path d="M16 20v17M11 28h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
           </svg>
           <span class="brand__txt">April Spa<small>medellín</small></span>
         </a>
@@ -39,44 +42,96 @@ const esUrl = new URL('/privacidad/', site.url).href;
             <a href="/privacidad/" hreflang="es">ES</a>
             <a href="/en/privacy/" aria-current="true" hreflang="en">EN</a>
           </div>
-          <a class="btn btn--sm" href="/en/">← Back to home</a>
+          <a class="btn btn--sm" href="/en/">← Home</a>
         </div>
       </div>
     </header>
 
     <main class="wrap legal-page">
-      <p class="eyebrow">Data Protection · Colombian Law 1581 of 2012</p>
-      <h1>Privacy Policy & <em>Personal Data</em></h1>
-      <p class="lead">At {site.marca}, we respect your privacy and protect your personal data in accordance with Colombia’s Statutory Law 1581 of 2012 (Habeas Data) and Decree 1377 of 2013.</p>
+      <p class="kicker">Habeas Data · Republic of Colombia · Effective: {effectiveDate}</p>
+      <h1>Privacy & <em>Personal Data Policy</em></h1>
+      <p class="lead">In compliance with Article 15 of the Political Constitution of Colombia, Statutory Law 1581 of 2012, Regulatory Decree 1377 of 2013 (compiled in Decree 1074 of 2015), and the guidelines of Colombia’s Superintendence of Industry and Commerce (SIC), {site.marca} adopts this Personal Data Processing Policy.</p>
 
       <section>
-        <h2>1. Data controller</h2>
-        <p><strong>{site.marca}</strong> — Clinical direction by <strong>{site.profesional}</strong> (Head Nurse · RETHUS {site.rethus}), operating in Medellín and its metro area, Colombia. Direct contact: WhatsApp <a href={waLink('Hi, I have a question regarding personal data protection')} target="_blank" rel="noopener">{site.whatsappVisible}</a>.</p>
-      </section>
-
-      <section>
-        <h2>2. Data collected and purpose</h2>
-        <p>This website does not collect public medical forms. When you voluntarily contact us via WhatsApp, we only process the details you choose to share (name, Medellín address or hotel, requested services, and relevant pre-assessment context) in order to:</p>
+        <h2>1. Data Controller</h2>
         <ul>
-          <li>Answer questions, provide quotes and schedule in-home or in-hotel visits in Medellín.</li>
-          <li>Conduct prior clinical assessments and post-treatment follow-ups.</li>
-          <li>Comply with applicable health, legal and client-service obligations.</li>
+          <li><strong>Brand name:</strong> {site.marca}</li>
+          <li><strong>Controller & Clinical Director:</strong> {site.profesional} — Licensed Head Nurse (RETHUS {site.rethus})</li>
+          <li><strong>Jurisdiction & service area:</strong> Medellín, Antioquia, Republic of Colombia (Medellín, Aburrá Valley & Eastern Antioquia)</li>
+          <li><strong>Official Habeas Data & contact channel (WhatsApp / Phone):</strong> <a href={waLink('Hi, I would like to submit a personal data / Habeas Data request')} target="_blank" rel="noopener">{site.whatsappVisible}</a></li>
+          <li><strong>Website & official profile:</strong> <a href={site.url}>{site.url}</a> · <a href={igLink} target="_blank" rel="noopener">Instagram @{site.instagram}</a></li>
         </ul>
       </section>
 
       <section>
-        <h2>3. Sensitive health information</h2>
-        <p>Health or clinical history details shared during an assessment are treated as <strong>sensitive data</strong>. Sharing them is voluntary, strictly limited to ensuring safe care, and never sold or disclosed to third parties.</p>
+        <h2>2. Legal framework & scope</h2>
+        <p>This policy governs all personal data collected, stored, used or deleted by {site.marca} in Colombia — via this website, WhatsApp messaging, social channels, and during at-home or in-hotel visits in Medellín — under <strong>Law 1581 of 2012</strong>, <strong>Decree 1074 of 2015 (Chapter 25)</strong>, and Colombian health-information confidentiality standards (including Resolution 1995 of 1999 where applicable). The Spanish version at <a href={esUrl}>/privacidad/</a> governs under Colombian law in case of discrepancy.</p>
       </section>
 
       <section>
-        <h2>4. Cookies and campaign measurement</h2>
-        <p>We may use basic analytics and campaign attribution tools (such as UTM parameters and Google Tag Manager) to measure contact clicks and improve the website. No clinical or medical details are stored in cookies.</p>
+        <h2>3. Core principles (Art. 4, Law 1581 of 2012)</h2>
+        <p>All data handling follows Colombia’s statutory principles of <strong>legality</strong>, <strong>legitimate purpose</strong>, <strong>prior informed consent</strong>, <strong>accuracy</strong>, <strong>transparency</strong>, <strong>restricted access</strong>, <strong>security</strong>, and <strong>confidentiality</strong>. Every member of our spa and beauty support team is bound by strict confidentiality.</p>
       </section>
 
       <section>
-        <h2>5. Your data rights</h2>
-        <p>You may request access, correction, update or deletion of your personal data, or revoke your consent at any time, by messaging our official WhatsApp line at <strong>{site.whatsappVisible}</strong>.</p>
+        <h2>4. Categories of data & sensitive health information</h2>
+        <p>This website contains no public medical forms. When you voluntarily contact us on WhatsApp or schedule a visit in Medellín, we may process:</p>
+        <ul>
+          <li><strong>Identification & contact details:</strong> name, phone number, preferred language, and ID details if required for billing or clinical records.</li>
+          <li><strong>Visit logistics:</strong> Medellín address, neighborhood, hotel or Airbnb name, appointment date, time and requested services.</li>
+          <li><strong>Sensitive health data (Arts. 5 & 6, Law 1581 of 2012):</strong> relevant medical history, allergies, medications, pregnancy/breastfeeding status, recent cosmetic surgeries (for post-op massage), and informed-consent details.</li>
+        </ul>
+        <p><strong>Voluntary nature (Art. 6, Decree 1377 of 2013):</strong> You are <strong>not legally required</strong> to provide sensitive data; however, sharing basic health screening details is necessary to check contraindications and ensure safe clinical aesthetics or IV therapy. We never sell, rent, or share sensitive health data with third parties.</p>
+      </section>
+
+      <section>
+        <h2>5. Purposes of processing</h2>
+        <ul>
+          <li>Answering inquiries, providing quotes, and coordinating at-home or in-hotel visits in Medellín and the Aburrá Valley.</li>
+          <li>Assigning the appropriate professional (Head Nurse for clinical care; support team for spa, massage, hair and nails) and managing travel logistics.</li>
+          <li>Conducting prior clinical assessments, informed consent, service delivery, and post-treatment WhatsApp follow-up.</li>
+          <li>Complying with Colombian health, accounting, and statutory obligations.</li>
+          <li>Measuring aggregate website traffic and marketing attribution without ever storing clinical data in cookies.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Consent, minors & third-party platforms</h2>
+        <p><strong>Consent:</strong> Prior, express and informed authorization is obtained in writing, via digital confirmation on WhatsApp, or through unequivocal conduct confirming authorization (Art. 7, Decree 1377 of 2013).</p>
+        <p><strong>Minors (Art. 7, Law 1581 of 2012):</strong> Injectable aesthetics and IV therapy are exclusively for adults aged 18+. For non-clinical beauty or spa services, data of minors is only processed with express consent of parents or legal guardians.</p>
+        <p><strong>Digital channels:</strong> Conversations initiated by you on WhatsApp run on Meta Platforms Inc. infrastructure, and this site may use UTM attribution and Google Tag Manager for click analytics. Sensitive health details are never transmitted to cookies or advertising platforms.</p>
+      </section>
+
+      <section>
+        <h2>7. Your rights as data subject (Art. 8, Law 1581 of 2012)</h2>
+        <ul>
+          <li>Access, update and rectify inaccurate, incomplete or outdated personal data held by {site.marca}.</li>
+          <li>Request proof of your authorization, unless legally exempt.</li>
+          <li>Be informed, upon request, about how your personal data has been used.</li>
+          <li>File complaints with Colombia’s <strong>Superintendence of Industry and Commerce (SIC)</strong> for violations of Law 1581 of 2012, after first completing the inquiry or claim process with {site.marca} (Art. 16).</li>
+          <li>Revoke authorization and/or request deletion of your data when no legal or contractual retention duty applies.</li>
+          <li>Access your personal data free of charge.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>8. Statutory timelines for inquiries & claims (Arts. 14 & 15, Law 1581)</h2>
+        <p>To exercise your rights, message our official WhatsApp line at <strong>{site.whatsappVisible}</strong> with your full name, ID number (for identity verification), a clear description of your request, and how you wish to receive our reply.</p>
+        <ul>
+          <li><strong>Inquiries (Art. 14):</strong> Answered within a maximum of <strong>10 business days</strong> from receipt (extendable by up to <strong>5 additional business days</strong> with prior notice stating the reason).</li>
+          <li><strong>Claims — correction, update, deletion or revocation (Art. 15):</strong> Incomplete requests will be flagged within <strong>5 business days</strong> to be completed (deemed withdrawn after 2 months without response). Final resolution is delivered within a maximum of <strong>15 business days</strong> from receipt of a complete claim (extendable by up to <strong>8 additional business days</strong> with prior notice).</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>9. Cookies & campaign measurement</h2>
+        <p>This website uses lightweight session storage solely to preserve campaign attribution (UTM parameters, <code>gclid</code>, <code>fbclid</code>) and, when enabled, Google Tag Manager to count WhatsApp button clicks. You can disable cookies in your browser settings without restricting access to site content.</p>
+      </section>
+
+      <section>
+        <h2>10. Security, retention & effective date</h2>
+        <p>{site.marca} applies reasonable technical, human and administrative safeguards to prevent unauthorized access, loss or alteration. Personal data is retained only for as long as necessary to fulfill the stated purposes and comply with Colombian health, tax and statutory retention rules.</p>
+        <p>This policy takes effect on <strong>{effectiveDate}</strong>. Material updates will be published on this page prior to taking effect.</p>
       </section>
 
       <p class="legal-page__back"><a class="btn btn--ghost" href="/en/">← Back to {site.marca}</a></p>

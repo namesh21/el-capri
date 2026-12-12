@@ -24,17 +24,88 @@ export const zonasMedellin = [
   'El Poblado',
   'Provenza',
   'Manila',
+  'Parque Lleras',
+  'Astorga',
+  'Castropol',
+  'El Tesoro',
+  'Patio Bonito',
+  'Las Palmas',
   'Laureles',
+  'Estadio',
+  'Conquistadores',
+  'Belén',
   'Envigado',
   'Sabaneta',
-  'Belén',
-  'Estadio',
   'Itagüí',
   'Bello',
   'Llanogrande',
   'Rionegro',
 ];
 export const zonas = zonasMedellin;
+
+export const corredoresMedellin = [
+  {
+    es: {
+      zona: 'El Poblado y corredor hotelero',
+      barrios: 'Provenza · Manila · Parque Lleras · Astorga · Castropol · El Tesoro · Patio Bonito · Las Palmas',
+      nota: 'Hoteles boutique, Airbnbs y residencias sin enfrentar el tráfico de la Avenida El Poblado.',
+    },
+    en: {
+      zona: 'El Poblado & hotel corridor',
+      barrios: 'Provenza · Manila · Parque Lleras · Astorga · Castropol · El Tesoro · Patio Bonito · Las Palmas',
+      nota: 'Boutique hotels, Airbnbs and residences without facing Avenida El Poblado traffic.',
+    },
+  },
+  {
+    es: {
+      zona: 'Laureles y occidente',
+      barrios: 'Laureles · Estadio · Conquistadores · Belén · Loma de los Bernal',
+      nota: 'Visitas privadas en casa o apartamento sin traslados ni restricciones de pico y placa.',
+    },
+    en: {
+      zona: 'Laureles & west Medellín',
+      barrios: 'Laureles · Estadio · Conquistadores · Belén · Loma de los Bernal',
+      nota: 'Quiet apartment and home visits across Medellín’s residential west side.',
+    },
+  },
+  {
+    es: {
+      zona: 'Sur del Valle de Aburrá',
+      barrios: 'Envigado · Sabaneta · Itagüí',
+      nota: 'Atención el mismo día en unidades residenciales y casas familiares del sur metropolitano.',
+    },
+    en: {
+      zona: 'Southern Aburrá Valley',
+      barrios: 'Envigado · Sabaneta · Itagüí',
+      nota: 'Same-day residential and family visits across southern metro Medellín.',
+    },
+  },
+  {
+    es: {
+      zona: 'Oriente Antioqueño y norte',
+      barrios: 'Llanogrande · Rionegro (Aeropuerto JMC) · Bello',
+      nota: 'Fincas, casas de descanso y sueroterapia tras aterrizar en el Aeropuerto José María Córdova (MDE).',
+    },
+    en: {
+      zona: 'Eastern Antioquia & north',
+      barrios: 'Llanogrande · Rionegro (MDE Airport) · Bello',
+      nota: 'Country homes and IV hydration recovery after landing at José María Córdova Airport (MDE).',
+    },
+  },
+];
+
+export const guiasLocales = {
+  es: [
+    { href: '/medellin/botox-estetica-domicilio/', label: 'Botox y estética facial en Medellín' },
+    { href: '/medellin/sueroterapia-domicilio/', label: 'Sueroterapia IV a domicilio y hoteles' },
+    { href: '/medellin/spa-masajes-belleza-domicilio/', label: 'Spa, masaje post-quirúrgico y belleza' },
+  ],
+  en: [
+    { href: '/en/medellin-hotel-iv-therapy-aesthetics/', label: 'Medellín hotel IV drips, Botox & spa guide' },
+    { href: '/medellin/botox-estetica-domicilio/', label: 'Botox & facial aesthetics (ES)' },
+    { href: '/medellin/sueroterapia-domicilio/', label: 'IV vitamin therapy in Medellín (ES)' },
+  ],
+};
 
 type Belleza = { es: string; en: string; precio?: string };
 export const belleza: Belleza[] = [
@@ -101,11 +172,11 @@ const es = {
     ],
   },
   dom: {
-    kicker: '01 · Cobertura en Medellín',
-    h2: 'Sin trancón ni salas de espera',
-    intro: 'Llevamos el equipo completo a casas, apartamentos, hoteles boutique y Airbnbs en Medellín y el Valle de Aburrá. Puedes agendar un servicio puntual o coordinar varios en la misma visita.',
-    zonasLabel: 'Sectores que cubrimos',
-    zonasNota: 'El desplazamiento depende del sector. Confirma disponibilidad con mínimo 2 horas de anticipación.',
+    kicker: '01 · Cobertura en Medellín y Antioquia',
+    h2: 'Sin pico y placa ni salas de espera',
+    intro: 'Operamos todos los días en Medellín (1.495 m s. n. m.), el Valle de Aburrá y el Oriente Antioqueño. Vamos a casas, apartamentos, hoteles boutique y Airbnbs — tanto para estética y sueroterapia post-vuelo (MDE) como para recuperación post-quirúrgica y jornadas de spa y belleza.',
+    zonasLabel: 'Corredores y barrios que cubrimos en Medellín',
+    zonasNota: 'El desplazamiento depende del sector en Medellín o el Oriente Antioqueño. Agenda con mínimo 2 horas de anticipación.',
     zonasLink: 'Consultar mi hotel o barrio →',
     zonasMsg: 'Hola, ¿atienden en mi zona en Medellín? Estoy en ',
     ventajas: [
@@ -119,6 +190,8 @@ const es = {
     kicker: '02 · Estética clínica',
     h2: 'Procedimientos dirigidos por Enfermera Jefe',
     lead: 'Valoración previa en todos los casos y producto sellado abierto frente a ti.',
+    guideHref: '/medellin/botox-estetica-domicilio/',
+    guideLabel: 'Guía de Botox y estética en Medellín →',
     idealLabel: 'Indicado para',
     esperarLabel: 'Duración y resultado',
     cta: 'Consultar',
@@ -182,8 +255,10 @@ const es = {
   sueros: {
     kicker: '03 · Sueroterapia',
     h2: 'Fórmulas intravenosas en tu habitación',
-    lead: 'Aplicadas en tu casa u hotel en Medellín con supervisión durante toda la infusión. Puedes descansar o trabajar mientras termina.',
+    lead: 'Aplicadas en tu casa u hotel en Medellín con supervisión durante toda la infusión. Ideales tras vuelos al Aeropuerto José María Córdova (MDE), la altura de Medellín o jornadas exigentes.',
     cta: 'Consultar fórmulas',
+    guideHref: '/medellin/sueroterapia-domicilio/',
+    guideLabel: 'Ver guía de sueroterapia en Medellín →',
     msg: 'Hola, quiero información sobre sueroterapia en Medellín',
     items: [
       { nombre: 'Multivitamínico', texto: 'Complejo B, B12, zinc y magnesio para fatiga y vitalidad diaria.' },
@@ -197,7 +272,9 @@ const es = {
   spa: {
     kicker: '04 · Spa y belleza con nuestro equipo',
     h2: 'Masajes, faciales, cabello y uñas',
-    lead: 'Nuestro equipo de apoyo lleva camilla, insumos y herramientas a tu casa u hotel. Puedes reservarlos solos o sumarlos a tu cita clínica.',
+    lead: 'Nuestro equipo de apoyo lleva camilla, insumos y herramientas a tu casa u hotel en Medellín, incluido drenaje post-quirúrgico en tu apartamento de recuperación.',
+    guideHref: '/medellin/spa-masajes-belleza-domicilio/',
+    guideLabel: 'Guía de spa, masajes y belleza en Medellín →',
     items: [
       { t: 'Limpieza facial profunda', d: 'Higiene, extracción suave e hidratación para dejar la piel limpia y descansada.', tiempo: '1 h 20 min' },
       { t: 'Masaje relajante terapéutico', d: 'Con aromaterapia, chocolaterapia, piedras volcánicas o bambú.', tiempo: '1 h 20 min' },
@@ -273,7 +350,8 @@ const es = {
   },
   footer: {
     legal: 'Los procedimientos clínicos requieren valoración previa. Los resultados varían según cada persona.',
-    zona: `Medellín y área metropolitana · Todos los días de ${horarioEs}`,
+    zona: `Medellín, Antioquia, Colombia · Todos los días de ${horarioEs}`,
+    guidesTitle: 'Guías locales en Medellín',
   },
   waAria: 'Escribir por WhatsApp',
 };
@@ -316,11 +394,11 @@ const en: typeof es = {
     ],
   },
   dom: {
-    kicker: '01 · Medellín coverage',
+    kicker: '01 · Medellín & Antioquia coverage',
     h2: 'No traffic, no waiting rooms',
-    intro: 'We bring the full setup to homes, apartments, boutique hotels and Airbnbs across Medellín and the Aburrá Valley. Book a single service or combine several in one appointment.',
-    zonasLabel: 'Neighborhoods we cover',
-    zonasNota: 'Travel fee depends on your area. Book at least 2 hours in advance.',
+    intro: 'We operate daily across Medellín (1,495 m elevation), the Aburrá Valley and Eastern Antioquia — visiting residences, boutique hotels and Airbnbs for aesthetics, post-flight MDE IV hydration, post-surgery lymphatic care and in-room beauty.',
+    zonasLabel: 'Medellín corridors & neighborhoods we cover',
+    zonasNota: 'Travel fee depends on your neighborhood in Medellín or Eastern Antioquia. Book at least 2 hours ahead.',
     zonasLink: 'Check my hotel or area →',
     zonasMsg: "Hi, do you cover my area in Medellín? I'm staying in ",
     ventajas: [
@@ -334,6 +412,8 @@ const en: typeof es = {
     kicker: '02 · Clinical aesthetics',
     h2: 'Clinical procedures led by a Head Nurse',
     lead: 'Every visit starts with an assessment, and sealed vials are opened in front of you.',
+    guideHref: '/en/medellin-hotel-iv-therapy-aesthetics/',
+    guideLabel: 'Medellín hotel & expat guide →',
     idealLabel: 'Best for',
     esperarLabel: 'Session & timing',
     cta: 'Inquire',
@@ -397,8 +477,10 @@ const en: typeof es = {
   sueros: {
     kicker: '03 · IV therapy',
     h2: 'IV drips in your room',
-    lead: 'Administered at your hotel, Airbnb or home in Medellín with a nurse present throughout the drip. Rest, answer emails or recover from your flight meanwhile.',
+    lead: 'Administered at your hotel, Airbnb or home in Medellín with a nurse present throughout the drip. Popular after landing at José María Córdova Airport (MDE), adjusting to Medellín’s elevation, or recovering after a late night.',
     cta: 'Ask about IV formulas',
+    guideHref: '/en/medellin-hotel-iv-therapy-aesthetics/',
+    guideLabel: 'See Medellín hotel IV & wellness guide →',
     msg: "Hi, I'd like information about IV therapy in Medellín",
     items: [
       { nombre: 'Multivitamin', texto: 'B complex, B12, zinc and magnesium for energy and daily recovery.' },
@@ -412,7 +494,9 @@ const en: typeof es = {
   spa: {
     kicker: '04 · Spa & beauty by our team',
     h2: 'Massages, facials, hair and nails',
-    lead: 'Our support team brings the table, linens and tools right to your hotel or home. Book standalone or combine with your clinical visit.',
+    lead: 'Our support team brings the table, linens and tools right to your hotel or recovery apartment in Medellín — including post-surgery lymphatic massage.',
+    guideHref: '/en/medellin-hotel-iv-therapy-aesthetics/',
+    guideLabel: 'In-hotel spa & recovery guide →',
     items: [
       { t: 'Deep-cleansing facial', d: 'Cleansing, gentle extraction and hydration to refresh travel-tired skin.', tiempo: '1 h 20 min' },
       { t: 'Therapeutic relaxing massage', d: 'Choice of aromatherapy, chocolate therapy, warm volcanic stones or bamboo.', tiempo: '1 h 20 min' },
@@ -488,7 +572,8 @@ const en: typeof es = {
   },
   footer: {
     legal: 'Clinical procedures require a prior assessment. Individual results vary.',
-    zona: `Medellín & metro area · Daily, ${horarioEn}`,
+    zona: `Medellín, Antioquia, Colombia · Daily, ${horarioEn}`,
+    guidesTitle: 'Medellín local guides',
   },
   waAria: 'Message on WhatsApp',
 };
