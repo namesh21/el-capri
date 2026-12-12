@@ -1,11 +1,11 @@
 {
   "name": "April Spa — Medellín",
   "short_name": "April Spa",
-  "description": "Estética clínica, sueroterapia, spa y belleza a domicilio y en hoteles en Medellín.",
+  "description": "Clínica privada móvil de estética facial, sueroterapia IV, spa y belleza en hoteles y residencias en Medellín.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#faf5ef",
-  "theme_color": "#6b0f20",
+  "background_color": "#faf7f2",
+  "theme_color": "#181512",
   "lang": "es-CO",
   "icons": [
     {

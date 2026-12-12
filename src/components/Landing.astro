@@ -1,5 +1,9 @@
 ---
 import { Image } from 'astro:assets';
+import heroClinic from '../assets/hero-clinic.jpg';
+import pillarFacial from '../assets/pillar-facial.jpg';
+import pillarWellness from '../assets/pillar-wellness.jpg';
+import pillarBeauty from '../assets/pillar-beauty.jpg';
 import retratoBotox from '../assets/retrato-botox.jpg';
 import { site, waLink, igLink, zonasMedellin, corredoresMedellin, guiasLocales, belleza, precios, content, type Lang } from '../data/site';
 import '@fontsource/cormorant-garamond/500.css';
@@ -18,6 +22,7 @@ const other: Lang = lang === 'es' ? 'en' : 'es';
 const url = (l: Lang) => new URL(content[l].path, site.url).href;
 const ogImageUrl = new URL('/og-image.jpg', site.url).href;
 const romans = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const pillarImages = [pillarFacial, pillarWellness, pillarBeauty];
 
 const schema = {
   '@context': 'https://schema.org',
@@ -149,12 +154,22 @@ const schema = {
     <meta name="geo.placename" content="Medellín, Antioquia, Colombia" />
     <meta name="geo.position" content="6.2088;-75.5670" />
     <meta name="ICBM" content="6.2088, -75.5670" />
-    <meta name="theme-color" content="#6b0f20" />
+    <meta name="theme-color" content="#181512" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/site.webmanifest" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body>
+    <div class="utility">
+      <div class="wrap utility__in">
+        <span>{t.utility.loc}</span>
+        <div class="utility__right">
+          <span>{t.utility.hours}</span>
+          <a href={waLink(t.waDefault)} target="_blank" rel="noopener">{site.whatsappVisible}</a>
+        </div>
+      </div>
+    </div>
+
     <header class="topbar">
       <div class="wrap topbar__in">
         <a href={t.path} class="brand" aria-label={site.marca}>
@@ -165,19 +180,19 @@ const schema = {
           <span class="brand__txt">April Spa<small>medellín</small></span>
         </a>
         <nav class="nav" aria-label="Menu">
-          <a href="#domicilio">{t.nav.domicilio}</a>
           <a href="#tratamientos">{t.nav.tratamientos}</a>
+          <a href="#sueros">{t.nav.sueros}</a>
           <a href="#spa">{t.nav.spa}</a>
           <a href="#precios">{t.nav.precios}</a>
           <a href="#sobre-mi">{t.nav.sobre}</a>
-          <a href="#preguntas">{t.nav.faq}</a>
+          <a href="#domicilio">{t.nav.domicilio}</a>
         </nav>
         <div class="topbar__actions">
           <div class="lang" role="group" aria-label="Idioma / Language">
             <a href="/" aria-current={lang === 'es' ? 'true' : undefined} hreflang="es">ES</a>
             <a href="/en/" aria-current={lang === 'en' ? 'true' : undefined} hreflang="en">EN</a>
           </div>
-          <a class="btn btn--sm" href={waLink(t.waDefault)} target="_blank" rel="noopener">{t.nav.cta}</a>
+          <a class="btn btn--gold btn--sm" href={waLink(t.waDefault)} target="_blank" rel="noopener">{t.nav.cta} ↗</a>
           <button
             type="button"
             class="menu-btn"
@@ -195,38 +210,66 @@ const schema = {
       </div>
       <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile menu" hidden>
         <div class="wrap mobile-nav__in">
-          <a href="#domicilio">{t.nav.domicilio}</a>
           <a href="#tratamientos">{t.nav.tratamientos}</a>
+          <a href="#sueros">{t.nav.sueros}</a>
           <a href="#spa">{t.nav.spa}</a>
           <a href="#precios">{t.nav.precios}</a>
           <a href="#sobre-mi">{t.nav.sobre}</a>
-          <a href="#preguntas">{t.nav.faq}</a>
+          <a href="#domicilio">{t.nav.domicilio}</a>
         </div>
       </nav>
     </header>
 
     <main>
-      <section class="hero">
-        <div class="wrap hero__grid">
-          <div class="hero__copy">
-            <p class="kicker">{t.hero.eyebrow}</p>
-            <h1>{t.hero.h1} <em>{t.hero.h1em}</em></h1>
-            <p class="lead">{t.hero.lead}</p>
-            <div class="hero__cta">
-              <a class="btn" href={waLink(t.waDefault)} target="_blank" rel="noopener">{t.hero.cta}</a>
-              <a class="link" href="#tratamientos">{t.hero.link}</a>
-            </div>
-            <ul class="trust">{t.hero.trust.map((x) => <li>{x}</li>)}</ul>
+      <section class="hero-clinic">
+        <div class="hero-clinic__media" aria-hidden="true">
+          <Image src={heroClinic} alt="" widths={[900, 1440, 1920]} sizes="100vw" loading="eager" />
+        </div>
+        <div class="wrap hero-clinic__content">
+          <p class="hero-clinic__kicker">{t.hero.eyebrow}</p>
+          <h1>{t.hero.h1} <em>{t.hero.h1em}</em></h1>
+          <p class="hero-clinic__lead">{t.hero.lead}</p>
+          <div class="hero-clinic__actions">
+            <a class="btn btn--gold" href={waLink(t.waDefault)} target="_blank" rel="noopener">{t.hero.cta} ↗</a>
+            <a class="btn btn--outline-light" href="#unidades">{t.hero.link}</a>
           </div>
-          <figure class="hero__img">
-            <div class="hero__frame">
-              <Image src={retratoBotox} alt={t.sobre.alt} widths={[400, 600, 800]} sizes="(max-width: 860px) 90vw, 420px" loading="eager" />
+        </div>
+        <div class="hero-clinic__strip">
+          <dl class="wrap hero-metrics">
+            {t.hero.metrics.map((m) => (
+              <div>
+                <dt>{m.k}</dt>
+                <dd>{m.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section id="unidades" class="section">
+        <div class="wrap">
+          <header class="sec-head sec-head--split">
+            <div>
+              <p class="kicker">{t.pilares.kicker}</p>
+              <h2>{t.pilares.h2}</h2>
             </div>
-            <figcaption class="hero__caption">
-              <strong>{site.profesional}</strong>
-              <span>{t.titulo}</span>
-            </figcaption>
-          </figure>
+            <p class="sec-head__note">{t.pilares.lead}</p>
+          </header>
+          <div class="divisions">
+            {t.pilares.items.map((item, idx) => (
+              <article class="division">
+                <a href={item.href} class="division__media">
+                  <Image src={pillarImages[idx]} alt={item.imgAlt} widths={[480, 760]} sizes="(max-width: 960px) 100vw, 33vw" />
+                </a>
+                <div class="division__body">
+                  <p class="division__meta"><span>{item.num}</span> · {item.tag}</p>
+                  <h3><a href={item.href}>{item.title}</a></h3>
+                  <p>{item.desc}</p>
+                  <a class="link" href={item.href}>{item.cta} ↗</a>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -355,7 +398,7 @@ const schema = {
             <div class="beauty-band__intro">
               <h3>{t.belleza.h3}</h3>
               <p>{t.belleza.lead}</p>
-              <a class="link" href={waLink(t.belleza.msg)} target="_blank" rel="noopener">{t.belleza.cta} →</a>
+              <a class="link" href={waLink(t.belleza.msg)} target="_blank" rel="noopener">{t.belleza.cta} ↗</a>
             </div>
             <ul class="beauty-list">
               {belleza.map((b) => (
@@ -375,7 +418,7 @@ const schema = {
             <p class="kicker">{t.precios.kicker}</p>
             <h2>{t.precios.h2}</h2>
             <p class="precios__nota">{t.precios.nota}</p>
-            <a class="btn" href={waLink(t.precios.msg)} target="_blank" rel="noopener">{t.precios.cta}</a>
+            <a class="btn btn--gold" href={waLink(t.precios.msg)} target="_blank" rel="noopener">{t.precios.cta} ↗</a>
           </header>
           <ul class="rate-sheet">
             {precios.map((p) => (
@@ -401,24 +444,36 @@ const schema = {
       </section>
 
       <section id="sobre-mi" class="section">
-        <div class="wrap about">
+        <div class="wrap clinical-dir">
+          <figure class="director-card">
+            <div class="director-card__img">
+              <Image src={retratoBotox} alt={t.sobre.alt} widths={[360, 520]} sizes="(max-width: 960px) 80vw, 340px" />
+            </div>
+            <figcaption>
+              <strong>{site.profesional}</strong>
+              <span>{t.titulo}</span>
+              <small>RETHUS {site.rethus}</small>
+            </figcaption>
+          </figure>
+
           <div class="about__copy">
             <p class="kicker">{t.sobre.kicker}</p>
             <h2>{t.sobre.h2}</h2>
             {t.sobre.p.map((p) => <p>{p}</p>)}
             <p class="about__reg">{t.registro} · <a href={igLink} target="_blank" rel="noopener">@{site.instagram}</a></p>
+
+            <div class="dossier">
+              <p class="dossier__label">{t.sobre.dossierLabel}</p>
+              <dl class="dossier__list">
+                {t.sobre.pillars.map((item) => (
+                  <div>
+                    <dt>{item.k}</dt>
+                    <dd>{item.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
-          <aside class="dossier" aria-label={t.sobre.dossierLabel}>
-            <p class="dossier__label">{t.sobre.dossierLabel}</p>
-            <dl class="dossier__list">
-              {t.sobre.pillars.map((item) => (
-                <div>
-                  <dt>{item.k}</dt>
-                  <dd>{item.v}</dd>
-                </div>
-              ))}
-            </dl>
-          </aside>
         </div>
       </section>
 
@@ -454,7 +509,7 @@ const schema = {
         <div class="wrap cta__in">
           <h2>{t.cta.h2} <em>{t.cta.h2em}</em></h2>
           <p>{t.cta.p}</p>
-          <a class="btn btn--light" href={waLink(t.waDefault)} target="_blank" rel="noopener">WhatsApp · {site.whatsappVisible}</a>
+          <a class="btn btn--gold" href={waLink(t.waDefault)} target="_blank" rel="noopener">WhatsApp · {site.whatsappVisible} ↗</a>
         </div>
       </section>
     </main>
@@ -463,7 +518,7 @@ const schema = {
       <div class="wrap footer__in">
         <div>
           <strong>{site.marca}</strong>
-          <p>{site.profesional} · {t.registro}<br />{t.footer.zona}<br /><a href={igLink} target="_blank" rel="noopener">Instagram @{site.instagram}</a></p>
+          <p>{t.registro}<br />{t.footer.zona}<br /><a href={igLink} target="_blank" rel="noopener">Instagram @{site.instagram}</a></p>
         </div>
         <div class="footer__guides">
           <p class="footer__title">{t.footer.guidesTitle}</p>
