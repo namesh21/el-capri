@@ -223,19 +223,14 @@ p { margin: 0 0 1em; }
   padding: 20px 0 0;
   margin: 0;
   display: flex;
-  gap: 10px 26px;
+  gap: 8px 24px;
   flex-wrap: wrap;
   border-top: 1px solid var(--line);
 }
 .trust li {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-}
-.trust li + li::before {
-  content: '·';
-  margin-right: 14px;
-  color: var(--brass);
 }
 
 .hero__img { margin: 0; }
@@ -624,7 +619,7 @@ p { margin: 0 0 1em; }
 .footer a { color: var(--rose); }
 .footer__legal { max-width: 44ch; }
 
-/* Brand-matched WhatsApp FAB (replaces generic neon-green circle) */
+/* Brand-matched WhatsApp FAB (appears smoothly after scrolling past hero) */
 .wa-float {
   position: fixed;
   right: 22px;
@@ -642,7 +637,15 @@ p { margin: 0 0 1em; }
   letter-spacing: 0.04em;
   border: 1px solid rgba(250, 245, 239, 0.18);
   box-shadow: 0 12px 28px -12px rgba(28, 12, 16, 0.55);
-  transition: background .25s var(--ease), transform .25s var(--ease);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity .28s var(--ease), transform .28s var(--ease), background .25s var(--ease);
+}
+.wa-float.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 .wa-float:hover { background: var(--carmine); transform: translateY(-2px); }
 .wa-float svg { width: 19px; height: 19px; flex: none; }
@@ -729,8 +732,7 @@ p { margin: 0 0 1em; }
   .btn--sm { padding: 9px 11px; font-size: 12px; }
   .menu-btn { width: 36px; height: 36px; padding: 0 8px; }
   .mobile-nav__in { grid-template-columns: 1fr; }
-  .trust { gap: 6px 14px; }
-  .trust li + li::before { margin-right: 10px; }
+  .trust { gap: 6px 16px; }
   .tx__main h3 { font-size: 30px; }
   .beauty-list { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
