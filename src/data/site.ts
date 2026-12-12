@@ -94,8 +94,8 @@ const es = {
   registro: `Enfermera Jefe · RETHUS ${site.rethus}`,
   hero: {
     eyebrow: 'Bienestar y belleza a domicilio y en hoteles · Medellín',
-    h1: 'Estética, bienestar y belleza',
-    h1em: 'en tu casa u hotel en Medellín',
+    h1: 'Estética, spa y belleza',
+    h1em: 'en tu casa u hotel',
     lead: `Enfermera Jefe con equipo de apoyo especializado en estética facial, sueroterapia, spa y belleza. Llegamos a tu casa, apartamento u hotel en Medellín todos los días de ${horarioEs}, sin trancón ni salas de espera.`,
     cta: 'Agendar en Medellín',
     link: 'Ver servicios →',
@@ -317,8 +317,8 @@ const en: typeof es = {
   registro: `Head Nurse (RN) · RETHUS ${site.rethus}`,
   hero: {
     eyebrow: 'In-hotel & at-home wellness and beauty · Medellín',
-    h1: 'Aesthetics, wellness and beauty',
-    h1em: 'at your hotel or home in Medellín',
+    h1: 'Aesthetics, spa & beauty',
+    h1em: 'at your hotel or home',
     lead: `Led by a Head Nurse with a dedicated support team for facial aesthetics, IV drips, spa and beauty. We come to your hotel, Airbnb or home in Medellín every day from ${horarioEn} — no traffic, no waiting room.`,
     cta: 'Book in Medellín',
     link: 'See services →',

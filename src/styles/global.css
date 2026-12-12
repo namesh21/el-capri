@@ -324,12 +324,16 @@ p { margin: 0 0 1em; }
 @media (max-width: 960px) { .nav { display: none; } }
 .brand__txt small { white-space: nowrap; }
 @media (max-width: 560px) {
-  .topbar__in { gap: 10px; }
-  .topbar__actions { gap: 8px; }
-  .brand__txt { font-size: 20px; }
-  .brand__txt small { font-size: 9.4px; letter-spacing: 0.2em; }
-  .lang a { padding: 5px 8px; }
-  .btn--sm { padding: 10px 14px; font-size: 13px; }
+  .wrap { width: min(1160px, 100% - 32px); }
+  .topbar__in { gap: 8px; }
+  .topbar__actions { gap: 6px; }
+  .brand { gap: 8px; }
+  .brand__mark { width: 20px; height: 28px; }
+  .brand__txt { font-size: 18px; }
+  .brand__txt small { font-size: 8.5px; letter-spacing: 0.16em; }
+  .lang a { padding: 4px 7px; font-size: 11px; }
+  .btn--sm { padding: 9px 11px; font-size: 12px; }
+  .menu-btn { width: 36px; height: 36px; padding: 0 8px; flex: none; }
 }
 
 /* Briefing */
