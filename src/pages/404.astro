@@ -1,0 +1,52 @@
+---
+import { site, waLink } from '../data/site';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/jost/400.css';
+import '@fontsource/jost/500.css';
+import '@fontsource/jost/600.css';
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Página no encontrada | {site.marca}</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#7a1023" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar__in">
+        <a href="/" class="brand" aria-label={site.marca}>
+          <svg class="brand__mark" viewBox="0 0 32 44" aria-hidden="true">
+            <path d="M16 2C16 2 3 18 3 28a13 13 0 0 0 26 0C29 18 16 2 16 2Z" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M16 20v17M11 28h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span class="brand__txt">Bienestar<small>desde adentro</small></span>
+        </a>
+        <div class="topbar__actions">
+          <div class="lang" role="group" aria-label="Idioma / Language">
+            <a href="/" hreflang="es">ES</a>
+            <a href="/en/" hreflang="en">EN</a>
+          </div>
+          <a class="btn btn--sm" href={waLink('Hola Elizabeth, quiero información sobre sus servicios en Medellín')} target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap not-found">
+      <p class="eyebrow">404 · {site.ciudad}</p>
+      <h1>Esta página no existe <em>o cambió de lugar</em></h1>
+      <p class="lead">Vuelve a nuestra portada en español o inglés, o escríbenos directo por WhatsApp para agendar tu visita en casa u hotel en Medellín.</p>
+      <div class="not-found__actions">
+        <a class="btn" href="/">Ir al inicio (ES)</a>
+        <a class="btn btn--ghost" href="/en/">Go to Home (EN)</a>
+        <a class="link" href={waLink('Hola Elizabeth, quiero agendar una visita en Medellín')} target="_blank" rel="noopener">WhatsApp · {site.whatsappVisible}</a>
+      </div>
+    </main>
+  </body>
+</html>

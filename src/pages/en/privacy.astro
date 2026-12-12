@@ -1,0 +1,85 @@
+---
+import { site, waLink } from '../../data/site';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/jost/400.css';
+import '@fontsource/jost/500.css';
+import '@fontsource/jost/600.css';
+import '../../styles/global.css';
+
+const canonical = new URL('/en/privacy/', site.url).href;
+const esUrl = new URL('/privacidad/', site.url).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy & Data Protection | {site.marca}</title>
+    <meta name="description" content={`Privacy and personal data protection policy (Colombian Law 1581 of 2012) for ${site.marca} in Medellín.`} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es-CO" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={canonical} />
+    <meta name="theme-color" content="#7a1023" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar__in">
+        <a href="/en/" class="brand" aria-label={site.marca}>
+          <svg class="brand__mark" viewBox="0 0 32 44" aria-hidden="true">
+            <path d="M16 2C16 2 3 18 3 28a13 13 0 0 0 26 0C29 18 16 2 16 2Z" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M16 20v17M11 28h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span class="brand__txt">Bienestar<small>desde adentro</small></span>
+        </a>
+        <div class="topbar__actions">
+          <div class="lang" role="group" aria-label="Idioma / Language">
+            <a href="/privacidad/" hreflang="es">ES</a>
+            <a href="/en/privacy/" aria-current="true" hreflang="en">EN</a>
+          </div>
+          <a class="btn btn--sm" href="/en/">← Back to home</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap legal-page">
+      <p class="eyebrow">Data Protection · Colombian Law 1581 of 2012</p>
+      <h1>Privacy Policy & <em>Personal Data</em></h1>
+      <p class="lead">At {site.marca}, we respect your privacy and protect your personal data in accordance with Colombia’s Statutory Law 1581 of 2012 (Habeas Data) and Decree 1377 of 2013.</p>
+
+      <section>
+        <h2>1. Data controller</h2>
+        <p><strong>{site.marca}</strong> — Clinical direction by <strong>{site.profesional}</strong> (Head Nurse · RETHUS {site.rethus}), operating in Medellín and its metro area, Colombia. Direct contact: WhatsApp <a href={waLink('Hi, I have a question regarding personal data protection')} target="_blank" rel="noopener">{site.whatsappVisible}</a>.</p>
+      </section>
+
+      <section>
+        <h2>2. Data collected and purpose</h2>
+        <p>This website does not collect public medical forms. When you voluntarily contact us via WhatsApp, we only process the details you choose to share (name, Medellín address or hotel, requested services, and relevant pre-assessment context) in order to:</p>
+        <ul>
+          <li>Answer questions, provide quotes and schedule in-home or in-hotel visits in Medellín.</li>
+          <li>Conduct prior clinical assessments and post-treatment follow-ups.</li>
+          <li>Comply with applicable health, legal and client-service obligations.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Sensitive health information</h2>
+        <p>Health or clinical history details shared during an assessment are treated as <strong>sensitive data</strong>. Sharing them is voluntary, strictly limited to ensuring safe care, and never sold or disclosed to third parties.</p>
+      </section>
+
+      <section>
+        <h2>4. Cookies and campaign measurement</h2>
+        <p>We may use basic analytics and campaign attribution tools (such as UTM parameters and Google Tag Manager) to measure contact clicks and improve the website. No clinical or medical details are stored in cookies.</p>
+      </section>
+
+      <section>
+        <h2>5. Your data rights</h2>
+        <p>You may request access, correction, update or deletion of your personal data, or revoke your consent at any time, by messaging our official WhatsApp line at <strong>{site.whatsappVisible}</strong>.</p>
+      </section>
+
+      <p class="legal-page__back"><a class="btn btn--ghost" href="/en/">← Back to {site.marca}</a></p>
+    </main>
+  </body>
+</html>

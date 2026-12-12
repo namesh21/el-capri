@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://el-capri.vercel.app',
+  site: (process.env.PUBLIC_SITE_URL || 'https://el-capri.vercel.app').replace(/\/$/, ''),
 });

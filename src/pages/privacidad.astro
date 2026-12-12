@@ -1,0 +1,85 @@
+---
+import { site, waLink } from '../data/site';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/jost/400.css';
+import '@fontsource/jost/500.css';
+import '@fontsource/jost/600.css';
+import '../styles/global.css';
+
+const canonical = new URL('/privacidad/', site.url).href;
+const enUrl = new URL('/en/privacy/', site.url).href;
+---
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Política de privacidad y tratamiento de datos | {site.marca}</title>
+    <meta name="description" content={`Política de privacidad y tratamiento de datos personales (Ley 1581 de 2012 — Habeas Data) de ${site.marca} en Medellín.`} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es-CO" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <meta name="theme-color" content="#7a1023" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar__in">
+        <a href="/" class="brand" aria-label={site.marca}>
+          <svg class="brand__mark" viewBox="0 0 32 44" aria-hidden="true">
+            <path d="M16 2C16 2 3 18 3 28a13 13 0 0 0 26 0C29 18 16 2 16 2Z" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M16 20v17M11 28h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span class="brand__txt">Bienestar<small>desde adentro</small></span>
+        </a>
+        <div class="topbar__actions">
+          <div class="lang" role="group" aria-label="Idioma / Language">
+            <a href="/privacidad/" aria-current="true" hreflang="es">ES</a>
+            <a href="/en/privacy/" hreflang="en">EN</a>
+          </div>
+          <a class="btn btn--sm" href="/">← Volver al inicio</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap legal-page">
+      <p class="eyebrow">Habeas Data · Ley 1581 de 2012</p>
+      <h1>Política de privacidad y <em>tratamiento de datos</em></h1>
+      <p class="lead">En {site.marca} respetamos tu privacidad y protegemos tus datos personales conforme a la Ley Estatutaria 1581 de 2012 y el Decreto 1377 de 2013 de la República de Colombia.</p>
+
+      <section>
+        <h2>1. Responsable del tratamiento</h2>
+        <p><strong>{site.marca}</strong> — Dirección clínica a cargo de <strong>{site.profesional}</strong> (Enfermera Jefe · RETHUS {site.rethus}), con operación en Medellín y área metropolitana, Colombia. Canal directo de contacto: WhatsApp <a href={waLink('Hola, tengo una consulta sobre protección de datos personales')} target="_blank" rel="noopener">{site.whatsappVisible}</a>.</p>
+      </section>
+
+      <section>
+        <h2>2. Datos que recopilamos y finalidad</h2>
+        <p>Este sitio web no solicita formularios públicos con historial clínico. Cuando nos escribes voluntariamente por WhatsApp, únicamente tratamos los datos que compartes (nombre, ubicación o hotel en Medellín, servicio de interés e información necesaria para la valoración previa) con el fin de:</p>
+        <ul>
+          <li>Responder consultas, enviar cotizaciones y coordinar visitas a domicilio o en hoteles en Medellín.</li>
+          <li>Realizar la valoración previa y el seguimiento posterior a procedimientos clínicos.</li>
+          <li>Cumplir deberes legales, sanitarios y de atención al cliente.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Datos sensibles de salud</h2>
+        <p>La información relacionada con tu salud o antecedentes clínicos compartida durante la valoración tiene carácter <strong>sensible</strong>. Su suministro es voluntario, se utiliza exclusivamente para garantizar la seguridad del procedimiento y nunca se comparte ni comercializa con terceros.</p>
+      </section>
+
+      <section>
+        <h2>4. Cookies y medición de campañas</h2>
+        <p>Podemos utilizar herramientas de medición de tráfico y atribución (como parámetros UTM y Google Tag Manager) para entender qué anuncios o páginas generan solicitudes de contacto y mejorar la experiencia del sitio. No almacenamos datos clínicos ni identificadores médicos en cookies.</p>
+      </section>
+
+      <section>
+        <h2>5. Tus derechos como titular (Habeas Data)</h2>
+        <p>En cualquier momento puedes solicitar conocer, actualizar, rectificar o suprimir tus datos personales, así como revocar la autorización otorgada, escribiéndonos directamente al WhatsApp oficial <strong>{site.whatsappVisible}</strong>.</p>
+      </section>
+
+      <p class="legal-page__back"><a class="btn btn--ghost" href="/">← Volver a {site.marca}</a></p>
+    </main>
+  </body>
+</html>

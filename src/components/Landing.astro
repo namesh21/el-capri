@@ -1,8 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import retratoBotox from '../assets/retrato-botox.jpg';
-import retratoConsultorio from '../assets/retrato-consultorio.jpg';
-import { site, waLink, igLink, zonas, ciudades, belleza, suerosColor, precios, content, type Lang } from '../data/site';
+import { site, waLink, igLink, zonasMedellin, belleza, suerosColor, precios, content, type Lang } from '../data/site';
 import '@fontsource/cormorant-garamond/500.css';
 import '@fontsource/cormorant-garamond/600.css';
 import '@fontsource/cormorant-garamond/500-italic.css';
@@ -17,6 +16,7 @@ const { lang } = Astro.props;
 const t = content[lang];
 const other: Lang = lang === 'es' ? 'en' : 'es';
 const url = (l: Lang) => new URL(content[l].path, site.url).href;
+const ogImageUrl = new URL('/og-image.jpg', site.url).href;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -24,21 +24,44 @@ const schema = {
     {
       '@type': 'HealthAndBeautyBusiness',
       name: site.marca,
+      description: t.description,
+      image: ogImageUrl,
       founder: { '@type': 'Person', name: site.profesional, jobTitle: t.titulo },
       sameAs: [igLink],
-      priceRange: '$80.000 – $1.200.000 COP',
-      openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '08:00', closes: '21:00' }],
+      priceRange: '$100.000 – $1.200.000 COP',
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '08:00',
+          closes: '21:00',
+        },
+      ],
       url: url(lang),
       telephone: `+${site.whatsapp}`,
       slogan: t.hero.eyebrow,
-      areaServed: [...ciudades.map((c) => ({ '@type': 'City', name: c.ciudad })), ...zonas.map((z) => ({ '@type': 'Place', name: z }))],
+      areaServed: [
+        { '@type': 'City', name: site.ciudad },
+        ...zonasMedellin.map((z) => ({ '@type': 'Place', name: `${z}, ${site.ciudad}` })),
+      ],
       availableLanguage: ['es', 'en'],
-      makesOffer: precios.map((p) => ({ '@type': 'Offer', name: p[lang], price: p.precio.replace(/\./g, ''), priceCurrency: 'COP' })),
+      makesOffer: precios
+        .filter((p) => p.precio)
+        .map((p) => ({
+          '@type': 'Offer',
+          name: p[lang],
+          price: p.precio!.replace(/\./g, ''),
+          priceCurrency: 'COP',
+        })),
     },
     {
       '@type': 'FAQPage',
       inLanguage: t.htmlLang,
-      mainEntity: t.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      mainEntity: t.faq.items.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
     },
   ],
 };
@@ -54,10 +77,20 @@ const schema = {
     <link rel="alternate" hreflang="es-CO" href={url('es')} />
     <link rel="alternate" hreflang="en" href={url('en')} />
     <link rel="alternate" hreflang="x-default" href={url('es')} />
-    <meta name="robots" content="noindex" /> <!-- beta: remover ao publicar -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.marca} />
+    <meta property="og:url" content={url(lang)} />
     <meta property="og:title" content={t.title} />
     <meta property="og:description" content={t.description} />
     <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.title} />
+    <meta name="twitter:description" content={t.description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <meta name="theme-color" content="#7a1023" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -75,6 +108,7 @@ const schema = {
         <nav class="nav" aria-label="Menu">
           <a href="#domicilio">{t.nav.domicilio}</a>
           <a href="#tratamientos">{t.nav.tratamientos}</a>
+          <a href="#spa">{t.nav.spa}</a>
           <a href="#precios">{t.nav.precios}</a>
           <a href="#sobre-mi">{t.nav.sobre}</a>
           <a href="#preguntas">{t.nav.faq}</a>
@@ -85,8 +119,31 @@ const schema = {
             <a href="/en/" aria-current={lang === 'en' ? 'true' : undefined} hreflang="en">EN</a>
           </div>
           <a class="btn btn--sm" href={waLink(t.waDefault)} target="_blank" rel="noopener">{t.nav.cta}</a>
+          <button
+            type="button"
+            class="menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label={t.nav.menuOpen}
+            data-label-open={t.nav.menuOpen}
+            data-label-close={t.nav.menuClose}
+          >
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </button>
         </div>
       </div>
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile menu" hidden>
+        <div class="wrap mobile-nav__in">
+          <a href="#domicilio">{t.nav.domicilio}</a>
+          <a href="#tratamientos">{t.nav.tratamientos}</a>
+          <a href="#spa">{t.nav.spa}</a>
+          <a href="#precios">{t.nav.precios}</a>
+          <a href="#sobre-mi">{t.nav.sobre}</a>
+          <a href="#preguntas">{t.nav.faq}</a>
+        </div>
+      </nav>
     </header>
 
     <main>
@@ -125,14 +182,9 @@ const schema = {
           </ul>
           <div class="zonas">
             <p class="zonas__label">{t.dom.zonasLabel}</p>
-            <div class="ciudades">
-              {ciudades.map((c) => (
-                <div class="ciudad">
-                  <h3>{c.ciudad}</h3>
-                  <ul>{c.zonas.map((z) => <li>{z}</li>)}</ul>
-                </div>
-              ))}
-            </div>
+            <ul class="zonas__pills">
+              {zonasMedellin.map((z) => <li>{z}</li>)}
+            </ul>
             <p class="zonas__nota">{t.dom.zonasNota}</p>
             <a class="link" href={waLink(t.dom.zonasMsg)} target="_blank" rel="noopener">{t.dom.zonasLink}</a>
           </div>
@@ -190,6 +242,7 @@ const schema = {
           <header class="sec-head">
             <p class="eyebrow">{t.spa.eyebrow}</p>
             <h2>{t.spa.h2} <em>{t.spa.h2em}</em></h2>
+            <p class="lead spa__lead">{t.spa.lead}</p>
           </header>
           <ul class="perks spa">
             {t.spa.items.map((v) => (
@@ -234,7 +287,16 @@ const schema = {
                   <strong>{p[lang]}</strong>
                   {(lang === 'es' ? p.notaEs : p.notaEn) && <small>{lang === 'es' ? p.notaEs : p.notaEn}</small>}
                 </div>
-                <span>{p.desde && <em>{t.precios.desde} </em>}{lang === 'es' ? `$${p.precio}` : `COP ${p.precio.replace(/\./g, ',')}`}</span>
+                <span>
+                  {p.precio ? (
+                    <>
+                      {p.desde && <em>{t.precios.desde} </em>}
+                      {lang === 'es' ? `$${p.precio}` : `COP ${p.precio.replace(/\./g, ',')}`}
+                    </>
+                  ) : (
+                    <em>{t.precios.consultar}</em>
+                  )}
+                </span>
               </li>
             ))}
           </ul>
@@ -243,9 +305,26 @@ const schema = {
 
       <section id="sobre-mi" class="section">
         <div class="wrap about">
-          <figure class="about__img">
-            <Image src={retratoConsultorio} alt={t.sobre.alt} widths={[320, 480]} sizes="(max-width: 860px) 70vw, 360px" />
-          </figure>
+          <aside class="team-card" aria-label={t.sobre.cardTitle}>
+            <div class="team-card__head">
+              <svg class="brand__mark" viewBox="0 0 32 44" aria-hidden="true">
+                <path d="M16 2C16 2 3 18 3 28a13 13 0 0 0 26 0C29 18 16 2 16 2Z" fill="none" stroke="currentColor" stroke-width="1.6" />
+                <path d="M16 20v17M11 28h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+              <div>
+                <p class="team-card__tag">{t.registro}</p>
+                <h3>{t.sobre.cardTitle}</h3>
+              </div>
+            </div>
+            <ul class="team-card__list">
+              {t.sobre.pillars.map((item) => (
+                <li>
+                  <strong>{item.k}</strong>
+                  <span>{item.v}</span>
+                </li>
+              ))}
+            </ul>
+          </aside>
           <div class="about__copy">
             <p class="eyebrow">{t.sobre.eyebrow}</p>
             <h2>{t.sobre.h2} <em>{t.sobre.h2em}</em></h2>
@@ -300,7 +379,7 @@ const schema = {
         </div>
         <p class="footer__legal">
           {t.footer.legal}<br />
-          <a href={content[other].path} hreflang={other}>{other === 'en' ? 'English version' : 'Versión en español'}</a>
+          <a href={t.privacyPath}>{t.privacyLabel}</a> · <a href={content[other].path} hreflang={other}>{other === 'en' ? 'English version' : 'Versión en español'}</a>
         </p>
       </div>
     </footer>
@@ -308,6 +387,28 @@ const schema = {
     <a class="wa-float" href={waLink(t.waDefault)} target="_blank" rel="noopener" aria-label={t.waAria}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
     </a>
+
+    <script is:inline>
+      (function () {
+        var btn = document.querySelector('.menu-btn');
+        var nav = document.getElementById('mobile-nav');
+        if (!btn || !nav) return;
+        function setOpen(open) {
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          btn.setAttribute('aria-label', open ? (btn.dataset.labelClose || 'Close menu') : (btn.dataset.labelOpen || 'Open menu'));
+          nav.hidden = !open;
+        }
+        btn.addEventListener('click', function () {
+          setOpen(btn.getAttribute('aria-expanded') !== 'true');
+        });
+        nav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () { setOpen(false); });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !nav.hidden) setOpen(false);
+        });
+      })();
+    </script>
     <Tracking />
   </body>
 </html>
