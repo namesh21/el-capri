@@ -244,7 +244,7 @@ p { margin: 0 0 1em; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 620px;
+  min-height: 580px;
 }
 .hero-clinic__media {
   position: absolute;
@@ -272,22 +272,22 @@ p { margin: 0 0 1em; }
 .hero-clinic__content {
   position: relative;
   z-index: 1;
-  padding: 96px 0 72px;
+  padding: 64px 0 44px;
 }
 .hero-clinic__kicker {
   font: 500 11.5px/1.2 var(--sans);
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--champagne);
-  margin: 0 0 20px;
+  margin: 0 0 18px;
 }
 .hero-clinic h1 {
   color: var(--paper);
-  font-size: clamp(44px, 5.5vw, 72px);
-  line-height: 1.03;
+  font-size: clamp(40px, 4.6vw, 62px);
+  line-height: 1.05;
   letter-spacing: -0.02em;
-  max-width: 14ch;
-  margin-bottom: 24px;
+  max-width: 18ch;
+  margin-bottom: 20px;
 }
 .hero-clinic h1 em { color: var(--champagne); display: block; }
 .hero-clinic__lead {
